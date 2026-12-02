@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, Layers, MapPin, Repeat } from 'lucide-react';
+import { ArrowRight, ExternalLink, Layers, MapPin, Repeat } from 'lucide-react';
 import {
   ActivityCategory,
   ActivityItem,
+  RECLUB_URL,
   WHATSAPP_GROUP_URL,
 } from '../data/volikalcerData';
 
@@ -159,15 +160,26 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
               Bogor.
             </p>
           </div>
-          <a
-            href={WHATSAPP_GROUP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#00193d] bg-[#ffc11e] hover:bg-[#ffd04d] rounded-md transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
-          >
-            <span>Mari bergabung bersama kami</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-center shrink-0">
+            <a
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#00193d] bg-[#ffc11e] hover:bg-[#ffd04d] rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Mari bergabung bersama kami</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href={RECLUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-[#00193d] bg-white hover:bg-slate-100 border border-slate-300 rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Reclub</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

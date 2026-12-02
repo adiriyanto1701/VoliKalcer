@@ -3,8 +3,10 @@ import {
   INSTAGRAM_URL,
   LOGO_URL,
   OFFICIAL_EMAIL,
+  RECLUB_URL,
   TIKTOK_URL,
   WHATSAPP_GROUP_URL,
+  YOUTUBE_URL,
 } from '../data/volikalcerData';
 
 export function Footer() {
@@ -26,7 +28,7 @@ export function Footer() {
             </div>
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
               Komunitas voli urban terbuka untuk semua level permainan. Main bareng, berkembang
-              bersama, dan terus bergerak. Volilagi, volilagi.
+              bersama, dan terus bergerak. #VolilagiVolilagi
             </p>
           </div>
 
@@ -57,8 +59,8 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-2.5 text-sm">
-            <p className="font-semibold text-white">Kontak &amp; HomeBase</p>
-            <p>HomeBase: {HOMEBASE_LABEL}</p>
+            <p className="font-semibold text-white">Kontak &amp; Lokasi</p>
+            <p>{HOMEBASE_LABEL}</p>
             <p>
               Email:{' '}
               <a
@@ -68,14 +70,14 @@ export function Footer() {
                 {OFFICIAL_EMAIL}
               </a>
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#ffc11e] transition-colors"
               >
-                Instagram: @volikalcer
+                Instagram
               </a>
               <span aria-hidden="true">·</span>
               <a
@@ -84,7 +86,25 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-[#ffc11e] transition-colors"
               >
-                TikTok: @volikalcer
+                TikTok
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#ffc11e] transition-colors"
+              >
+                YouTube
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={RECLUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#ffc11e] transition-colors"
+              >
+                Reclub
               </a>
             </div>
             <p>
@@ -102,7 +122,7 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© 2026 VoliKalcer Community. Seluruh hak cipta dilindungi.</p>
-          <p>Volilagi Volilagi · {HOMEBASE_LABEL}</p>
+          <p>#VolilagiVolilagi · {HOMEBASE_LABEL}</p>
         </div>
       </div>
     </footer>

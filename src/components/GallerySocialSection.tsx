@@ -17,11 +17,13 @@ import {
   INITIAL_POLL_OPTIONS,
   INSTAGRAM_URL,
   PollOption,
+  RECLUB_URL,
   SOCIAL_POSTS,
   SocialPlatform,
   SocialPost,
   TIKTOK_URL,
   WHATSAPP_GROUP_URL,
+  YOUTUBE_URL,
 } from '../data/volikalcerData';
 
 const GALLERY_FILTERS: GalleryCategory[] = [
@@ -540,6 +542,24 @@ export function GallerySocialSection() {
                     className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold bg-[#00193d] hover:bg-[#00122b] border border-white/15 rounded-md transition-colors"
                   >
                     <span>TikTok · @volikalcer</span>
+                    <ExternalLink className="w-4 h-4 text-[#ffc11e]" />
+                  </a>
+                  <a
+                    href={YOUTUBE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold bg-[#00193d] hover:bg-[#00122b] border border-white/15 rounded-md transition-colors"
+                  >
+                    <span>YouTube · @VoliKalcer</span>
+                    <ExternalLink className="w-4 h-4 text-[#ffc11e]" />
+                  </a>
+                  <a
+                    href={RECLUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold bg-[#00193d] hover:bg-[#00122b] border border-white/15 rounded-md transition-colors"
+                  >
+                    <span>Reclub · @volikalcer</span>
                     <ExternalLink className="w-4 h-4 text-[#ffc11e]" />
                   </a>
                   <a

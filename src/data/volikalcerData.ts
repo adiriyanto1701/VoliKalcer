@@ -2,9 +2,12 @@ export const LOGO_URL = '/assets/aistudio/Logo_VoliKalcer__Remove_BG__216d7fb2.p
 export const HERO_IMAGE_URL = '/src/assets/images/hero_volleyball_action_1796185630580.jpg';
 
 export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/F0Eeyn9AVPH563V2q1asVR';
+export const WHATSAPP_ADMIN_URL = 'https://wa.me/6289513258880';
+export const RECLUB_URL = 'https://reclub.co/id/clubs/@volikalcer';
 export const INSTAGRAM_URL =
   'https://www.instagram.com/volikalcer?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==';
 export const TIKTOK_URL = 'https://www.tiktok.com/@volikalcer';
+export const YOUTUBE_URL = 'https://www.youtube.com/@VoliKalcer';
 export const PARTNERSHIP_WA_NUMBER = '6289513258880';
 export const OFFICIAL_EMAIL = 'kalcersipaling@gmail.com';
 export const HOMEBASE_LABEL = 'Depok & Bogor';
@@ -246,7 +249,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
   {
     id: 'soc-yt-1',
     platform: 'YouTube',
-    handle: 'VoliKalcer TV',
+    handle: '@VoliKalcer',
     publishedAt: '4 hari lalu',
     title: 'Highlight Final Volilagi Cup: Rally 22 Sentuhan!',
     caption:
@@ -256,7 +259,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     comments: [
       { author: 'fajar_libero', text: 'Save di menit 04:12 gila sih refleksnya.', time: '3 hari lalu' },
     ],
-    externalUrl: INSTAGRAM_URL,
+    externalUrl: YOUTUBE_URL,
     formatLabel: 'Match Highlight 08:24',
   },
 ];

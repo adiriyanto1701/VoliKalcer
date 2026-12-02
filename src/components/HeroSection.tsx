@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ArrowRight, MapPin, Users } from 'lucide-react';
+import { ArrowRight, ExternalLink, MapPin, Users } from 'lucide-react';
 import {
   COMMUNITY_METRICS,
   HERO_IMAGE_URL,
   HOMEBASE_LABEL,
   LOGO_URL,
+  RECLUB_URL,
   WHATSAPP_GROUP_URL,
 } from '../data/volikalcerData';
 
@@ -42,7 +43,7 @@ export function HeroSection() {
           {/* Left Editorial Pitch */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <p className="text-sm font-medium text-[#ffc11e] tracking-wide mb-4">
-              Komunitas Voli Urban · HomeBase {HOMEBASE_LABEL} · Volilagi Volilagi
+              Komunitas Voli Urban · {HOMEBASE_LABEL} · #VolilagiVolilagi
             </p>
 
             <h1
@@ -61,7 +62,7 @@ export function HeroSection() {
               turnamen antar-komunitas yang sportif dan penuh energi.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href={WHATSAPP_GROUP_URL}
                 target="_blank"
@@ -70,6 +71,16 @@ export function HeroSection() {
               >
                 <span>Mari bergabung bersama kami</span>
                 <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={RECLUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-semibold text-white hover:text-[#ffc11e] bg-white/10 hover:bg-white/15 border border-white/25 hover:border-[#ffc11e]/60 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <span>Reclub</span>
+                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -91,7 +102,7 @@ export function HeroSection() {
                     Komunitas Voli Terbuka
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-                    VoliKalcer · Volilagi Volilagi
+                    VoliKalcer · #VolilagiVolilagi
                   </h2>
                 </div>
               </div>
