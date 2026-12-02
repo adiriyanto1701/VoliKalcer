@@ -27,7 +27,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              Komunitas voli urban terbuka untuk semua level permainan. Main bareng, berkembang
+              Komunitas bola voli #1 di daerah Depok &amp; Bogor, terbuka untuk semua level permainan. Main bareng, berkembang
               bersama, dan terus bergerak. #VolilagiVolilagi
             </p>
           </div>
