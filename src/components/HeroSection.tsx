@@ -43,7 +43,7 @@ export function HeroSection() {
           {/* Left Editorial Pitch */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <p className="text-sm font-medium text-[#ffc11e] tracking-wide mb-4">
-              Komunitas Voli Urban · {HOMEBASE_LABEL} · #VolilagiVolilagi
+              Komunitas Bola Voli #1 di daerah {HOMEBASE_LABEL} #VolilagiVolilagi
             </p>
 
             <h1
@@ -53,13 +53,14 @@ export function HeroSection() {
                 textWrap: 'balance',
               }}
             >
-              Main Voli Bareng, Bangun Koneksi Tanpa Batas.
+              Ruang Positif untuk Pencinta Bola Voli
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-8">
-              VoliKalcer adalah rumah bagi pecinta bola voli lintas level di {HOMEBASE_LABEL}—dari
-              sesi fun game rutin yang hangat, coaching clinic bersama pelatih berpengalaman, hingga
-              turnamen antar-komunitas yang sportif dan penuh energi.
+              VoliKalcer adalah komunitas bola voli yang hangat, solid, dan menginspirasi. Kami
+              menghadirkan ruang yang positif bagi para pencinta bola voli untuk berlatih dan
+              bertumbuh bersama, menumbuhkan semangat kebersamaan, serta menjadikan bola voli
+              sebagai perjalanan untuk berkembang dan berprestasi.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
@@ -99,7 +100,7 @@ export function HeroSection() {
                 </div>
                 <div>
                   <p className="text-xs font-medium text-[#ffc11e] mb-1">
-                    Komunitas Voli Terbuka
+                    Komunitas Bola Voli di daerah {HOMEBASE_LABEL}
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
                     VoliKalcer · #VolilagiVolilagi
@@ -110,21 +111,18 @@ export function HeroSection() {
               <div className="space-y-3 text-sm text-slate-200">
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-[#ffc11e] shrink-0" />
-                  <span>HomeBase Utama: {HOMEBASE_LABEL}</span>
+                  <span>Homebase utama: Kota Depok</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Users className="w-4 h-4 text-[#ffc11e] shrink-0" />
-                  <span>Terbuka untuk Pemula, Menengah &amp; Kompetitif</span>
+                  <span>Terbuka untuk Semua jenis kelamin dan semua level.</span>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs text-slate-300">Grup Koordinasi Anggota</p>
-                  <p className="text-sm font-semibold text-[#ffc11e]">
-                    Komunitas WhatsApp Resmi
-                  </p>
-                </div>
+                <p className="text-sm font-semibold text-[#ffc11e]">
+                  Grup Komunitas VoliKalcer
+                </p>
                 <a
                   href="#tentang-kami"
                   className="px-4 py-2 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 rounded-md transition-colors whitespace-nowrap shrink-0"

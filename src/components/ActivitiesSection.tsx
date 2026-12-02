@@ -13,10 +13,13 @@ interface ActivitiesSectionProps {
 
 const CATEGORIES: ActivityCategory[] = [
   'Semua',
-  'Fun Game',
-  'Coaching Clinic',
-  'Turnamen',
-  'Community Hangout',
+  'Fun Game Session',
+  'Intermediete up Session',
+  'Coaching Clinic Session',
+  'Turnamen Eksternal',
+  'Turnamen Internal',
+  'Pertandingan Persahabatan',
+  'Volunteer Crew of Event',
 ];
 
 export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
@@ -30,8 +33,8 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
   return (
     <section id="aktivitas" className="py-20 lg:py-24 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Segmented Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        {/* Section Header + Full-Width Segmented Filter Controls */}
+        <div className="space-y-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#00193d]/70 mb-2">Rangkaian Aktivitas</p>
             <h2
@@ -43,7 +46,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F8F9FB] border border-slate-200 rounded-lg self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F8F9FB] border border-slate-200 rounded-xl w-full lg:w-auto"
             role="tablist"
             aria-label="Filter kategori aktivitas"
           >
@@ -56,9 +59,9 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-[#00193d] text-[#ffc11e]'
+                      ? 'bg-[#00193d] text-[#ffc11e] ring-1 ring-[#ffc11e]'
                       : 'text-slate-600 hover:text-[#00193d] hover:bg-slate-200/60'
                   }`}
                 >
@@ -69,25 +72,31 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
           </div>
         </div>
 
-        {/* Asymmetric Bento Grid (Evergreen Community Programs) */}
+        {/* Balanced Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((activity, idx) => {
-            const isFeatured = activeCategory === 'Semua' && idx === 0;
+            const isAllMode = activeCategory === 'Semua';
+            const isFeatured = isAllMode && idx === 0;
+            const isWideClosing = isAllMode && idx === filtered.length - 1;
 
             return (
               <article
                 key={activity.id}
                 className={`rounded-xl border transition-colors duration-150 flex flex-col justify-between p-6 sm:p-7 ${
                   isFeatured
-                    ? 'lg:col-span-2 bg-[#00193d] text-white border-[#00193d]'
-                    : 'bg-[#F8F9FB] text-[#00193d] border-slate-200 hover:border-[#00193d]/35'
+                    ? 'md:col-span-2 lg:col-span-2 bg-[#00193d] text-white border-[#00193d]'
+                    : isWideClosing
+                      ? 'lg:col-span-2 bg-[#F8F9FB] text-[#00193d] border-slate-200 hover:border-[#00193d]/35'
+                      : filtered.length === 1
+                        ? 'md:col-span-2 lg:col-span-3 bg-[#00193d] text-white border-[#00193d]'
+                        : 'bg-[#F8F9FB] text-[#00193d] border-slate-200 hover:border-[#00193d]/35'
                 }`}
               >
                 <div>
                   {/* Unboxed Metadata Header */}
                   <div
                     className={`flex flex-wrap items-center gap-2 text-xs font-medium mb-3 ${
-                      isFeatured ? 'text-[#ffc11e]' : 'text-slate-500'
+                      isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-slate-500'
                     }`}
                   >
                     <span>{activity.category}</span>
@@ -97,7 +106,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
 
                   <h3
                     className={`font-display text-2xl sm:text-3xl font-bold leading-tight mb-3 ${
-                      isFeatured ? 'text-white' : 'text-[#00193d]'
+                      isFeatured || filtered.length === 1 ? 'text-white' : 'text-[#00193d]'
                     }`}
                   >
                     {activity.title}
@@ -105,7 +114,9 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
 
                   <p
                     className={`text-sm sm:text-base leading-relaxed mb-6 ${
-                      isFeatured ? 'text-slate-200 max-w-2xl' : 'text-slate-600'
+                      isFeatured || filtered.length === 1
+                        ? 'text-slate-200 max-w-2xl'
+                        : 'text-slate-600'
                     }`}
                   >
                     {activity.description}
@@ -114,7 +125,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
 
                 <div
                   className={`pt-4 border-t space-y-2 text-sm ${
-                    isFeatured
+                    isFeatured || filtered.length === 1
                       ? 'border-white/15 text-slate-200'
                       : 'border-slate-200 text-slate-700'
                   }`}
@@ -122,7 +133,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
                   <div className="flex items-center gap-2.5">
                     <Repeat
                       className={`w-4 h-4 shrink-0 ${
-                        isFeatured ? 'text-[#ffc11e]' : 'text-[#00193d]'
+                        isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-[#00193d]'
                       }`}
                     />
                     <span>{activity.frequency}</span>
@@ -130,7 +141,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
                   <div className="flex items-center gap-2.5">
                     <Layers
                       className={`w-4 h-4 shrink-0 ${
-                        isFeatured ? 'text-[#ffc11e]' : 'text-[#00193d]'
+                        isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-[#00193d]'
                       }`}
                     />
                     <span>{activity.format}</span>
@@ -138,7 +149,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
                   <div className="flex items-center gap-2.5">
                     <MapPin
                       className={`w-4 h-4 shrink-0 ${
-                        isFeatured ? 'text-[#ffc11e]' : 'text-[#00193d]'
+                        isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-[#00193d]'
                       }`}
                     />
                     <span>{activity.area}</span>

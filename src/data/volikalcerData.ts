@@ -11,13 +11,45 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@VoliKalcer';
 export const PARTNERSHIP_WA_NUMBER = '6289513258880';
 export const OFFICIAL_EMAIL = 'kalcersipaling@gmail.com';
 export const HOMEBASE_LABEL = 'Depok & Bogor';
+export const KALCER_BOARD_IMAGE_URL = '/assets/aistudio/VoliKalcer_Community_Profile_d2003ea7.jpg';
+
+export interface KalcerBoardMember {
+  id: string;
+  name: string;
+  role: string;
+  jerseyNumber: string;
+}
+
+export const KALCER_BOARD_MEMBERS: KalcerBoardMember[] = [
+  {
+    id: 'm-adi-r',
+    name: 'M. Adi R.',
+    role: 'Pendiri VoliKalcer',
+    jerseyNumber: '#12',
+  },
+  {
+    id: 'abshir-mh',
+    name: 'Abshir M.H.',
+    role: 'Wakil Pendiri VoliKalcer',
+    jerseyNumber: '#11',
+  },
+  {
+    id: 'zhafira-ni',
+    name: 'Zhafira N.I.',
+    role: 'Kepala Operasional',
+    jerseyNumber: '#20',
+  },
+];
 
 export type ActivityCategory =
   | 'Semua'
-  | 'Fun Game'
-  | 'Coaching Clinic'
-  | 'Turnamen'
-  | 'Community Hangout';
+  | 'Fun Game Session'
+  | 'Intermediete up Session'
+  | 'Coaching Clinic Session'
+  | 'Turnamen Eksternal'
+  | 'Turnamen Internal'
+  | 'Pertandingan Persahabatan'
+  | 'Volunteer Crew of Event';
 
 export interface ActivityItem {
   id: string;
@@ -68,89 +100,111 @@ export interface PollOption {
 }
 
 export const COMMUNITY_METRICS = [
-  { value: '1.240+', label: 'Anggota Terdaftar sejak 2023' },
-  { value: '4 Sesi', label: 'Latihan & Fun Game per Minggu' },
-  { value: '18 Event', label: 'Turnamen Lintas Komunitas' },
-  { value: 'Depok & Bogor', label: 'HomeBase Utama Komunitas' },
+  { value: '750+', label: 'Anggota Terdaftar sejak 2025' },
+  { value: '110+', label: 'Total Sesi yang Sudah Diadakan' },
+  { value: '10 Event+', label: 'Turnamen Eksternal dan Internal' },
+  { value: '10+', label: 'Pertandingan Persahabatan' },
 ];
 
 export const ABOUT_PILLARS = [
   {
     index: '01.',
-    title: 'Inklusif untuk Semua Level',
+    title: 'Wadah Positif & Inklusif untuk Semua Level',
     description:
-      'Pemain pemula yang baru belajar passing hingga mantan atlet kampus bermain dalam sistem rotasi tim yang adil dan suportif.',
+      'Menghadirkan ruang berlatih yang ramah, suportif, dan penuh toleransi lintas latar belakang, baik bagi pemula maupun mantan atlet yang ingin terus menghidupkan hobinya dalam permainan yang seru dan menyenangkan.',
   },
   {
     index: '02.',
-    title: 'Program Lapangan Terstruktur',
+    title: 'Latihan, Pertandingan & Event Terarah',
     description:
-      'Setiap rangkaian aktivitas dipimpin koordinator lapangan dengan pembagian level, pemanasan terpandu, bola standar kompetisi, dan dokumentasi foto.',
+      'Menyelenggarakan sesi latihan rutin, sparring, pelatihan, turnamen, hingga kegiatan sosial yang terkelola baik, menghargai proses dan disiplin, sekaligus tetap fun untuk membangun relasi dan prestasi.',
   },
   {
     index: '03.',
-    title: 'Kultur Voli Urban & Kolaboratif',
+    title: 'Komunitas Solid, Humanis & Kolaboratif',
     description:
-      'Lebih dari sekadar skor 25 poin, VoliKalcer merawat jejaring pertemanan, gaya hidup sehat, dan kolaborasi kreatif di area Depok, Bogor, dan sekitarnya.',
+      'Menumbuhkan semangat olahraga dan gaya hidup sehat di Depok, Bogor, dan sekitarnya, sambil menjalin kolaborasi dengan berbagai komunitas maupun organisasi untuk memperluas jejaring dan dampak positif bersama.',
   },
 ];
 
 export const ACTIVITIES: ActivityItem[] = [
   {
-    id: 'fg-open-court',
-    title: 'Fun Game & Open Court Rutin',
-    category: 'Fun Game',
-    frequency: 'Sesi Mingguan Reguler',
-    area: 'HomeBase Depok & Bogor',
+    id: 'fun-game-session',
+    title: 'Fun Game Session',
+    category: 'Fun Game Session',
+    frequency: '1 Minggu Sekali · 3–4 Jam Sesi',
+    area: 'GOR Depok / Bogor',
     level: 'All Level (Beginner Friendly)',
-    format: 'Rotasi Tim 6v6 · Wasit Komunitas',
+    format: '18–24 Partisipan · Rotasi Tim & Sesi Foto Profesional Bulanan',
     description:
-      'Sesi permainan santai dengan sistem rotasi tim yang seimbang, pemanasan bersama, dokumentasi foto pertandingan, dan suasana ramah bagi pemain baru.',
+      'Sesi permainan yang santai dengan rotasi tim yang seimbang, pemanasan bersama, dan sebulan sekali ada sesi bersama Fotografer Profesional. Sesi ini dilaksanakan 1 minggu sekali dengan jumlah partisipan 18 - 24 orang dan durasi 3 - 4 jam sesi di GOR Depok / Bogor.',
     featured: true,
   },
   {
-    id: 'cc-fundamental',
-    title: 'Coaching Clinic & Fundamental Drill',
-    category: 'Coaching Clinic',
-    frequency: 'Program Pembinaan Berkala',
-    area: 'Lapangan Depok & Bogor',
-    level: 'Pemula – Menengah',
-    format: 'Kelompok Kecil Terpandu Pelatih',
+    id: 'intermediete-up-session',
+    title: 'Intermediete up Session',
+    category: 'Intermediete up Session',
+    frequency: '1 Bulan 2 Kali · 2–3 Jam Sesi',
+    area: 'GOR Depok / Bogor',
+    level: 'Level di Atas Mahir',
+    format: '12–18 Partisipan · Proyeksi Pertandingan Serius',
     description:
-      'Latihan terfokus pada teknik dasar receive servis, passing bawah, setting, footwork bertahan, serta komunikasi antar-posisi di lapangan.',
+      'Sesi permainan yang serius dengan level di atas mahir yang diproyeksikan untuk pertandingan serius ke depannya. Diadakan 1 bulan 2 kali dengan jumlah partisipan 12 - 18 orang dan durasi 2 - 3 jam sesi di GOR Depok / Bogor.',
   },
   {
-    id: 'trn-volilagi-cup',
-    title: 'Volilagi Cup & Sparring Antar-Komunitas',
-    category: 'Turnamen',
-    frequency: 'Seri Turnamen Komunitas',
-    area: 'GOR Wilayah Depok & Bogor',
-    level: 'Kompetitif Komunitas',
-    format: 'Sistem Kompetisi 6v6 & Trofi Bergilir',
+    id: 'coaching-clinic-session',
+    title: 'Coaching Clinic Session',
+    category: 'Coaching Clinic Session',
+    frequency: 'Per 3 Bulan Sekali',
+    area: 'GOR Depok / Bogor',
+    level: 'Fundamental & Posisi Lapangan',
+    format: 'Dilatih Pelatih Profesional / Pemain Nasional',
     description:
-      'Ajang pertandingan persahabatan lintas komunitas voli yang mengedepankan sportivitas, atmosfer tribun yang meriah, dan pencatatan statistik tim.',
+      'Latihan terfokus pada teknik dasar receive servis, passing bawah, setting, footwork bertahan, serta komunikasi antar-posisi di lapangan. Dilatih oleh pelatih profesional atau pemain nasional, program dilakukan per 3 bulan sekali di GOR Depok / Bogor.',
   },
   {
-    id: 'fg-intermediate-rally',
-    title: 'Intermediate Rally & Scrimmage',
-    category: 'Fun Game',
-    frequency: 'Sesi Tempo Cepat',
-    area: 'GOR Depok & Sekitarnya',
-    level: 'Menengah – Mahir',
-    format: 'Permainan Taktis Rotasi 5-1',
+    id: 'turnamen-eksternal',
+    title: 'Turnamen Eksternal',
+    category: 'Turnamen Eksternal',
+    frequency: 'Sesuai Undangan Event',
+    area: 'Jabodetabek',
+    level: 'Lanjutan Intermediete up',
+    format: 'Turnamen Komunitas Lain & Umum',
     description:
-      'Sesi latih tanding dengan tempo permainan lebih cepat bagi anggota yang ingin mengasah kombinasi serangan, timing blok, dan pertahanan rapat.',
+      'Sesi lanjutan dari Intermediete up adalah mengikuti turnamen eksternal baik yang diadakan komunitas lain ataupun umum di daerah Jabodetabek, dilaksanakan sesuai dengan undangan yang diterima oleh VoliKalcer.',
   },
   {
-    id: 'hangout-courtside',
-    title: 'Courtside Social & Community Hangout',
-    category: 'Community Hangout',
-    frequency: 'Kumpul Komunitas',
-    area: 'Depok & Bogor',
-    level: 'Terbuka untuk Seluruh Anggota',
-    format: 'Ngopi Santai · Watch Party · Sharing',
+    id: 'turnamen-internal',
+    title: 'Turnamen Internal',
+    category: 'Turnamen Internal',
+    frequency: 'Sesuai Kalender Event VoliKalcer',
+    area: 'GOR Depok / Bogor',
+    level: 'Mix Level & Mix Gender',
+    format: '4–8 Tim Seimbang · Lanjutan Fun Game',
     description:
-      'Momen kebersamaan di luar garis lapangan mulai dari nonton bareng liga voli, bincang santai seputar olahraga, hingga penyambutan anggota baru.',
+      'Sesi lanjutan dari Fun Game adalah mengikuti turnamen internal dengan sistem mix level dan mix gender yang nantinya akan dibuat tim yang seimbang. Tim yang dibuat terdiri dari 4 - 8 tim dan dilaksanakan sesuai kalender event VoliKalcer.',
+  },
+  {
+    id: 'pertandingan-persahabatan',
+    title: 'Pertandingan Persahabatan',
+    category: 'Pertandingan Persahabatan',
+    frequency: 'Sesuai Undangan yang Diterima',
+    area: 'Depok, Bogor & Sekitarnya',
+    level: 'Terbuka untuk Semua Orang',
+    format: 'Lanjutan Intermediete up & Fun Game',
+    description:
+      'Sesi lanjutan dari Intermediete up dan Fun Game yang dapat diikuti oleh semua orang, dilaksanakan sesuai dengan undangan yang diterima oleh VoliKalcer.',
+  },
+  {
+    id: 'volunteer-crew-event',
+    title: 'Volunteer Crew of Event',
+    category: 'Volunteer Crew of Event',
+    frequency: 'Berdasarkan Penugasan Acara',
+    area: 'Depok, Bogor & Jabodetabek',
+    level: 'Crew Berpengalaman',
+    format: 'Jasa Crew Event Sponsor & Penyelenggara',
+    description:
+      'Tidak hanya sebatas bermain voli, kami menyediakan jasa Volunteer Crew of Event yang berpengalaman. Bermula dari membantu salah satu sponsor terbesar kami sehingga menjadi rutinitas untuk dapat menjadi Crew Event di sebuah acara yang dibuat oleh penyelenggara.',
   },
 ];
 
