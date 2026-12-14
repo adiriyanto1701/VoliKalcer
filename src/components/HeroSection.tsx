@@ -84,6 +84,23 @@ export function HeroSection() {
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
+
+            {/* Running Text below "Mari bergabung bersama kami" */}
+            <div
+              className="mt-5 w-full overflow-hidden border-y border-white/15 bg-[#00122b]/55 py-2.5 rounded-md"
+              aria-label="Program kegiatan VoliKalcer: Fun Game, Intermediete up Game, Coaching Clinic, Internal Turnamen, External Turnamen, Pertandingan Persahabatan, Pekerjaan Freelance"
+            >
+              <div className="animate-marquee text-xs sm:text-sm font-medium tracking-wide text-[#ffc11e] whitespace-nowrap">
+                <span className="pr-8">
+                  Fun Game - Intermediete up Game - Coaching Clinic - Internal Turnamen - External
+                  Turnamen - Pertandingan Persahabatan - Pekerjaan Freelance.
+                </span>
+                <span className="pr-8" aria-hidden="true">
+                  Fun Game - Intermediete up Game - Coaching Clinic - Internal Turnamen - External
+                  Turnamen - Pertandingan Persahabatan - Pekerjaan Freelance.
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Right Spotlight Card: Official Emblem & HomeBase */}
