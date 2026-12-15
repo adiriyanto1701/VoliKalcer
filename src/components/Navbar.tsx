@@ -4,6 +4,7 @@ import { LOGO_URL } from '../data/volikalcerData';
 
 const NAV_LINKS = [
   { href: '#tentang-kami', label: 'Tentang Kami' },
+  { href: '#cara-mengikuti-sesi', label: 'Cara Mengikuti Sesi' },
   { href: '#aktivitas', label: 'Rangkaian Aktivitas' },
   { href: '#galeri', label: 'Galeri' },
   { href: '#kerja-sama', label: 'Kerja Sama' },
@@ -14,7 +15,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#00193d]/95 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#"
@@ -34,7 +35,7 @@ export function Navbar() {
 
         {/* Zone 2: Clean Single-Line Nav Links */}
         <nav
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-200"
           aria-label="Navigasi utama"
         >
           {NAV_LINKS.map((link) => (
@@ -52,7 +53,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden inline-flex items-center justify-center p-2 min-w-[44px] min-h-[44px] text-white hover:text-[#ffc11e] rounded-md transition-colors"
+          className="lg:hidden inline-flex items-center justify-center p-2 min-w-[44px] min-h-[44px] text-white hover:text-[#ffc11e] rounded-md transition-colors"
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
         >
@@ -62,7 +63,7 @@ export function Navbar() {
 
       {/* Mobile Dropdown Navigation */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#00122b] border-t border-white/10 px-4 py-4 space-y-2">
+        <div className="lg:hidden bg-[#00122b] border-t border-white/10 px-4 py-4 space-y-2">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

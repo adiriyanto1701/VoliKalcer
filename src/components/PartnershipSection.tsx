@@ -149,8 +149,12 @@ export function PartnershipSection() {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
                 <span className="font-bold text-[#00193d]">{selectedBrand.name}</span>
-                <span aria-hidden="true">·</span>
-                <span>{selectedBrand.program}</span>
+                {selectedBrand.program && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{selectedBrand.program}</span>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">{selectedBrand.year}</span>
               </div>

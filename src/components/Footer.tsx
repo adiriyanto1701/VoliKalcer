@@ -41,13 +41,18 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#cara-mengikuti-sesi" className="hover:text-[#ffc11e] transition-colors">
+                  Cara Mengikuti Sesi
+                </a>
+              </li>
+              <li>
                 <a href="#aktivitas" className="hover:text-[#ffc11e] transition-colors">
                   Rangkaian Aktivitas
                 </a>
               </li>
               <li>
                 <a href="#galeri" className="hover:text-[#ffc11e] transition-colors">
-                  Galeri &amp; Media Sosial
+                  Galeri
                 </a>
               </li>
               <li>

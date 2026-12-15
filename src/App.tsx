@@ -9,6 +9,7 @@ import { ActivitiesSection } from './components/ActivitiesSection';
 import { Footer } from './components/Footer';
 import { GallerySocialSection } from './components/GallerySocialSection';
 import { HeroSection } from './components/HeroSection';
+import { HowToJoinSection } from './components/HowToJoinSection';
 import { Navbar } from './components/Navbar';
 import { PartnershipSection } from './components/PartnershipSection';
 import { ACTIVITIES, WHATSAPP_ADMIN_URL } from './data/volikalcerData';
@@ -21,6 +22,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
+        <HowToJoinSection />
         <ActivitiesSection activities={ACTIVITIES} />
         <GallerySocialSection />
         <PartnershipSection />

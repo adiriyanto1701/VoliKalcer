@@ -11,7 +11,14 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@VoliKalcer';
 export const PARTNERSHIP_WA_NUMBER = '6289513258880';
 export const OFFICIAL_EMAIL = 'kalcersipaling@gmail.com';
 export const HOMEBASE_LABEL = 'Depok & Bogor';
-export const KALCER_BOARD_IMAGE_URL = '/assets/aistudio/VoliKalcer_Community_Profile_d2003ea7.jpg';
+export const KALCER_BOARD_IMAGE_URL = '/assets/aistudio/kepengurusan_inti_nobg.png';
+export const ASICS_LOGO_URL = '/assets/aistudio/ASICS_SMSB_PERF_No_Tagline_8eafe5fa.png';
+export const FIXCH_LOGO_URL = '/assets/aistudio/Image_15-12-26_at_15.53_16f5dce4.jpeg';
+export const MBOK_DARMI_LOGO_URL = '/assets/aistudio/500PX_LOGO_DARMI_HD_f807f787.png';
+export const BEBEK_SLAMET_LOGO_URL = '/assets/aistudio/bebek_hj_slamet_logo.png';
+export const CLEO_LOGO_URL = '/assets/aistudio/LOGO_CLEO_2_51fc5cdd.png';
+export const TRANS7_LOGO_URL = '/assets/aistudio/Logo_Trans7_96265c87.png';
+export const SCTV_LOGO_URL = '/assets/aistudio/SCTV_Logo.svg_0fb878d7.webp';
 
 export interface KalcerBoardMember {
   id: string;
@@ -69,9 +76,11 @@ export interface GalleryPhoto {
   id: string;
   title: string;
   category: Exclude<GalleryCategory, 'Semua'>;
+  displayLabel?: string;
   date: string;
   location: string;
   imageUrl: string;
+  imagePosition?: string;
   caption: string;
   aspect: 'wide' | 'standard';
 }
@@ -211,58 +220,81 @@ export const ACTIVITIES: ActivityItem[] = [
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-1',
-    title: 'Final Rally Volilagi Cup Series',
+    title: 'Tribute to Kalcer Loyalist',
     category: 'Turnamen',
-    date: 'Volilagi Series',
+    displayLabel: 'Turnamen Internal',
+    date: 'Tribute to Kalcer Loyalist',
     location: 'HomeBase Depok & Bogor',
-    imageUrl: '/src/assets/images/hero_volleyball_action_1796185630580.jpg',
+    imageUrl: '/assets/aistudio/Volikalcer_x_Klik_Galeri-2085.jpg_2b653f81.jpeg',
     caption:
-      'Serangan open spike di set penentuan final Volilagi Cup yang disaksikan ratusan pendukung lintas komunitas.',
+      'Momen kebersamaan para peserta Turnamen Internal Tribute to Kalcer Loyalist bersama VoliKalcer.',
     aspect: 'wide',
   },
   {
     id: 'gal-2',
-    title: 'Selebrasi Tim Selepas Sesi Fun Game',
+    title: 'Menang ataupun kalah yang penting Ceria',
     category: 'Fun Game',
+    displayLabel: 'Fun Game',
     date: 'Open Court',
     location: 'GOR Area Depok',
-    imageUrl: '/src/assets/images/gallery_fungame_court_1796185631036.jpg',
+    imageUrl: '/assets/aistudio/Klik_Galeri-1277_4e5f7c00.jpg',
     caption:
-      'Tradisi salam tangan dan evaluasi santai setelah tiga set penuh di sesi Fun Game reguler.',
+      'Momen kebersamaan dan tawa ceria di lapangan saat sesi Fun Game VoliKalcer.',
     aspect: 'standard',
   },
   {
     id: 'gal-3',
-    title: 'Klinik Teknik Receive & Setting Senja',
+    title:
+      'Exclusive Volleyball Coaching Clinic bersama Pelatih Bersertifikasi Nasional & Daffa Naufal M. (Atlet Nasional Indonesia & LavAni)',
     category: 'Coaching',
+    displayLabel: 'Coaching Clinic bersama Asics Indonesia',
     date: 'Coaching Clinic',
-    location: 'Lapangan Outdoor Bogor',
-    imageUrl: '/src/assets/images/gallery_coaching_drill_1796185631354.jpg',
+    location: 'HomeBase Depok & Bogor',
+    imageUrl: '/assets/aistudio/ratakanan-3830_8dd8419f.jpg',
+    imagePosition: 'object-[50%_52%]',
     caption:
-      'Coach membimbing posisi tumpuan kaki dan sudut lengan saat menerima bola servis cepat.',
+      'Sesi Exclusive Volleyball Coaching Clinic bersama ASICS Indonesia, Pelatih Bersertifikasi Nasional, dan Daffa Naufal M. (Atlet Nasional Indonesia & LavAni).',
     aspect: 'standard',
   },
   {
     id: 'gal-4',
-    title: 'Double Block Solid di Depan Net',
+    title: 'Jumpserve penentu kemenangan',
     category: 'Turnamen',
-    date: 'Volilagi Mini Cup',
+    displayLabel: 'Intermediete Up',
+    date: 'Intermediete Up',
     location: 'GOR Wilayah Bogor',
-    imageUrl: '/src/assets/images/gallery_tournament_block_1796185631747.jpg',
+    imageUrl: '/assets/aistudio/Klik_Galeri-0395.jpg_5328ed70.jpeg',
+    imagePosition: 'object-[50%_32%]',
     caption:
-      'Momen timing blok ganda yang sukses mematahkan serangan lawan pada babak semifinal.',
+      'Aksi jumpserve tajam pada sesi Intermediete Up VoliKalcer yang menjadi penentu kemenangan tim.',
     aspect: 'standard',
   },
   {
     id: 'gal-5',
-    title: 'Obrolan Santai Courtside Setelah Main',
+    title: 'Spesial Kolaborasi dengan Susu Mbok Darmi',
     category: 'Hangout',
-    date: 'Community Hangout',
-    location: 'HomeBase Depok',
-    imageUrl: '/src/assets/images/gallery_community_hangout_1796185632217.jpg',
+    displayLabel: 'Volunteer crew event Hari Susu Sedunia',
+    date: 'Hari Susu Sedunia',
+    location: 'Kolaborasi Event',
+    imageUrl: '/assets/aistudio/Funwalk_Bagi_bagi_susu_2-145_c2588153.jpg',
+    imagePosition: 'object-[50%_38%]',
     caption:
-      'Rehidrasi, bercanda, dan berkenalan dengan anggota baru di pinggir lapangan selepas sesi sore.',
+      'Kolaborasi VoliKalcer sebagai Volunteer Crew Event pada peringatan Hari Susu Sedunia bersama Susu Mbok Darmi.',
     aspect: 'standard',
+  },
+  {
+    id: 'gal-6',
+    title:
+      'Turnamen antar Komunitas se- Jabodetabek yang di selenggarakan oleh komunitas voli di jakarta dan di sponsori oleh Bank BTN',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Eksternal',
+    date: 'SPEKTA x Bank BTN',
+    location: 'Jakarta · Se-Jabodetabek',
+    imageUrl: '/assets/aistudio/SPEKTA_X_BTN_2025-12_4f8f9ede.JPG',
+    imagePosition: 'object-[50%_48%]',
+    caption:
+      'Partisipasi VoliKalcer dalam Turnamen Eksternal antar komunitas se-Jabodetabek yang diselenggarakan oleh komunitas voli di Jakarta dan disponsori oleh Bank BTN.',
+    aspect: 'wide',
   },
 ];
 
@@ -380,43 +412,43 @@ export const BRAND_PARTNERS: BrandPartner[] = [
     program: 'Try-On Sepatu Voli & Coaching Clinic',
     year: '2025 – 2026',
     highlight:
-      'Sesi uji coba sepatu seri court indoor bersama 80+ peserta Coaching Clinic di area HomeBase Depok dan Bogor.',
+      'Kolaborasi berupa dukungan hadiah juara pada turnamen internal VoliKalcer untuk MVP dan Top Skor & Sesi uji coba sepatu seri court indoor volleyball bersama 20+ peserta dan Coaching Clinic bersama Pelatih bersertifikat nasional dan Daffa Lavani (Atlit Nasional & LavAni) di GOR Hasan Djojo.',
   },
   {
     id: 'fixch',
     name: 'FIXCH',
     role: 'Sportswear & Footwear Lokal',
-    program: 'Jersey Edisi Terbatas & Volilagi Cup',
+    program: '',
     year: '2025 – 2026',
     highlight:
-      'Kolaborasi perlengkapan tanding dan dukungan hadiah juara pada rangkaian turnamen lintas komunitas VoliKalcer.',
+      'Kolaborasi berupa dukungan hadiah juara pada turnamen internal VoliKalcer.',
   },
   {
     id: 'susu-mbok-darmi',
     name: 'Susu Mbok Darmi',
     role: 'Fresh Dairy & Recovery Partner',
-    program: 'Booth Nutrisi Post-Match Fun Game',
-    year: '2025',
+    program: 'Booth Nutrisi Post-Match Fun Game / Internal Turnamen',
+    year: '2025 - 2026',
     highlight:
-      'Penyediaan minuman susu segar untuk pemulihan energi pemain selepas sesi Thursday Night Open Court.',
+      'Kolaborasi berupa Fresh Money, Product dan Voucher untuk semua kegiatan yang diadakan VoliKalcer.',
   },
   {
     id: 'bebek-hj-slamet',
     name: 'Bebek Hj. Slamet',
     role: 'Culinary & Community Hangout Partner',
-    program: 'Konsumsi Turnamen & Mabar Akhir Bulan',
-    year: '2024 – 2026',
+    program: 'Konsumsi Turnamen Internal',
+    year: '2025 – 2026',
     highlight:
-      'Dukungan konsumsi panitia, tim peserta turnamen, serta voucher makan bareng komunitas setelah matchday.',
+      'Kolaborasi berupa dukungan konsumsi panitia, tim peserta turnamen, dan voucher.',
   },
   {
     id: 'cleo',
-    name: 'Cleo Pure Water',
+    name: 'Cleo',
     role: 'Official Hydration Partner',
-    program: 'Hidrasi Resmi 4 Sesi Mingguan',
-    year: '2024 – 2026',
+    program: '',
+    year: '2025 – 2026',
     highlight:
-      'Suplai air minum murni di pinggir lapangan untuk seluruh rangkaian Fun Game, Coaching Clinic, dan Turnamen.',
+      'Kolaborasi berupa dukungan Suplai air minum murni di pinggir lapangan untuk seluruh kegiatan VoliKalcer.',
   },
 ];
 
@@ -434,20 +466,87 @@ export const MEDIA_PARTNERS: MediaPartner[] = [
     id: 'trans7',
     name: 'TRANS7',
     role: 'Liputan TV Nasional',
-    program: 'Feature Komunitas Olahraga Urban',
-    year: '2025',
+    program: 'Program POV',
+    year: '2026',
     highlight:
-      'Liputan khusus suasana latihan malam dan budaya fun game inklusif VoliKalcer bersama anggota lintas profesi.',
+      'POV (Pasti Obrolan Viral) hadir dengan membahas isu terkini seputar selebriti. Tidak hanya berisi gosip semata, program ini juga akan mengupas lebih dalam dengan mencari sisi lain dari berbagai narasumber. Program ini juga akan menampilkan a day in my life selebriti tanah air. Tidak hanya berisi tentang kehidupan sehari-hari para artis, melainkan POV juga akan menampilkan artis juga manusia yang tidak selalu tampil sempurna seperti di layar TV.',
   },
   {
     id: 'sctv',
     name: 'SCTV',
-    role: 'Media Partner & Liputan Olahraga',
-    program: 'Sorotan Turnamen Volilagi Cup',
-    year: '2025 – 2026',
+    role: 'Game Show TV Nasional',
+    program: 'Program Modal Tekad',
+    year: '2026',
     highlight:
-      'Liputan pertandingan final Volilagi Mini Cup serta wawancara bersama pendiri dan pemain komunitas.',
+      'Acara permainan tantangan, nyali, dan strategi di mana peserta menaklukkan rintangan untuk memperebutkan hadiah.',
   },
 ];
 
+export const WA_SESI_GROUP_URL = 'https://chat.whatsapp.com/Kx863JXvvURB9opvP2xIqy';
+export const HOST_FIRA_WA_URL = 'https://wa.me/62895331419507';
+
+export interface HowToJoinStep {
+  step: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  imageUrl: string;
+  actionLabel?: string;
+  actionUrl?: string;
+}
+
+export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
+  {
+    step: '01.',
+    title: 'Gabung Grup WA Komunitas',
+    subtitle: 'Pantau Info Sesi Host',
+    description:
+      'Gabung ke Grup WA Komunitas VoliKalcer dan pantau selalu sesi yang di-share oleh Host.',
+    imageUrl: '/src/assets/images/step_01_join_group_1797315982658.jpg',
+    actionLabel: 'Gabung Grup WA Komunitas',
+    actionUrl: WA_SESI_GROUP_URL,
+  },
+  {
+    step: '02.',
+    title: 'Klik Link Reclub & Request',
+    subtitle: 'Pilih Sesi dari Grup WA',
+    description:
+      'Klik link Reclub yang di-share oleh host di Grup WA Komunitas VoliKalcer lalu klik Request.',
+    imageUrl: '/src/assets/images/step_02_reclub_request_1797316899709.jpg',
+  },
+  {
+    step: '03.',
+    title: 'Masuk Requested ke Waitinglist',
+    subtitle: 'Dinaikkan oleh Host',
+    description:
+      'Peserta otomatis menjadi Requested yang nantinya akan dinaikkan oleh host menjadi Waitinglist.',
+    imageUrl: '/src/assets/images/step_03_requested_list_1797315983249.jpg',
+  },
+  {
+    step: '04.',
+    title: 'Konfirmasi ke Host Fira',
+    subtitle: 'Sebelum Pembayaran',
+    description:
+      'Peserta dapat melakukan konfirmasi terlebih dahulu ke Host Fira sebelum melakukan pembayaran.',
+    imageUrl: '/src/assets/images/step_04_confirm_host_1797316899095.jpg',
+    actionLabel: 'Chat Host Fira',
+    actionUrl: HOST_FIRA_WA_URL,
+  },
+  {
+    step: '05.',
+    title: 'Otomatis Jadi Partisipan',
+    subtitle: 'Verifikasi Host Berhasil',
+    description:
+      'Setelah proses verifikasi oleh Host Fira berhasil, peserta otomatis terdaftar menjadi partisipan.',
+    imageUrl: '/src/assets/images/step_05_verified_participant_1797316899748.jpg',
+  },
+  {
+    step: '06.',
+    title: 'Hadir Sesuai Jadwal Reclub',
+    subtitle: 'Lokasi & Tanggal Tertera',
+    description:
+      'Peserta bisa langsung hadir sesuai dengan lokasi, hari, dan tanggal yang tertera di Reclub.',
+    imageUrl: '/src/assets/images/step_06_play_on_court_1797315984847.jpg',
+  },
+];
 

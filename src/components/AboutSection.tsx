@@ -99,12 +99,12 @@ export function AboutSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Founders Group Photo */}
-            <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-3 sm:p-4 flex items-center justify-center">
+            <div className="lg:col-span-8 flex items-center justify-center">
               <img
                 src={KALCER_BOARD_IMAGE_URL}
                 alt="Kepengurusan Inti — Abshir M.H., M. Adi R., dan Zhafira N.I."
                 referrerPolicy="no-referrer"
-                className="w-full h-auto max-h-[460px] object-contain rounded-lg"
+                className="w-full h-auto max-h-[460px] object-contain"
               />
             </div>
 
