@@ -9,7 +9,7 @@ import {
 import { BrandLogoMark } from './BrandLogoMark';
 
 const PARTNERSHIP_TYPES = [
-  'Sponsor Turnamen & Liga',
+  'Sponsor Turnamen Internal & Turnamen Eksternal',
   'Brand Activation & Booth Lapangan',
   'Kolaborasi Apparel & Jersey',
   'Kemitraan Venue / GOR',

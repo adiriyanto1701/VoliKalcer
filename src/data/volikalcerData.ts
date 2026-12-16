@@ -386,24 +386,24 @@ export const INITIAL_POLL_OPTIONS: PollOption[] = [
 export const PARTNERSHIP_TRACKS = [
   {
     index: '01.',
-    title: 'Sponsor Turnamen & Liga',
-    metric: '300+ Penonton / Matchday',
+    title: 'Sponsor Turnamen Internal & Turnamen Eksternal',
+    metric: '4000+ Penonton / Video',
     description:
-      'Penempatan logo di jersey tim, backdrop arena, banner pinggir lapangan, serta penyebutan resmi di seluruh dokumentasi video.',
+      'Penempatan logo di jersey tim & panitia, backdrop arena, banner pinggir lapangan, ad-libs MC selama acara, serta penyebutan resmi di seluruh dokumentasi foto dan video media sosial.',
   },
   {
     index: '02.',
     title: 'Brand Activation & Sampling',
-    metric: '1.240+ Anggota Aktif',
+    metric: '750+ Anggota Aktif',
     description:
-      'Booth interaktif saat fun game mingguan untuk produk hidrasi, suplemen, perawatan tubuh, maupun perlengkapan olahraga.',
+      'Booth interaktif saat fun game rutin mingguan (18–24 peserta/sesi) untuk berbagai produk yang relevan dengan olahraga dan gaya hidup aktif.',
   },
   {
     index: '03.',
     title: 'Kolaborasi Venue & Apparel',
-    metric: '12.000+ Jangkauan Digital / Bln',
+    metric: '22.000+ Tayangan Digital / Bulan',
     description:
-      'Kemitraan pengelola GOR, lini apparel olahraga lokal, dan komunitas kampus atau korporasi untuk sparing berkala.',
+      'Kemitraan dengan pengelola GOR, lini apparel olahraga lokal, serta komunitas voli, kampus, atau korporasi untuk agenda sparing berkala.',
   },
 ];
 
