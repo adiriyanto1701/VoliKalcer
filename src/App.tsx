@@ -12,6 +12,7 @@ import { HeroSection } from './components/HeroSection';
 import { HowToJoinSection } from './components/HowToJoinSection';
 import { Navbar } from './components/Navbar';
 import { PartnershipSection } from './components/PartnershipSection';
+import { ReviewSection } from './components/ReviewSection';
 import { ACTIVITIES, WHATSAPP_ADMIN_URL } from './data/volikalcerData';
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
         <ActivitiesSection activities={ACTIVITIES} />
         <GallerySocialSection />
         <PartnershipSection />
+        <ReviewSection />
       </main>
 
       <Footer />
