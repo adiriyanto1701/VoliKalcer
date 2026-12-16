@@ -1,5 +1,8 @@
 export const LOGO_URL = '/assets/aistudio/Logo_VoliKalcer__Remove_BG__216d7fb2.png';
-export const HERO_IMAGE_URL = '/src/assets/images/hero_volleyball_action_1796185630580.jpg';
+export const HERO_VIDEO_URL = '/assets/aistudio/lv_0_20261216082909_c86954e5.mp4';
+export const HERO_FALLBACK_IMAGE_URL =
+  '/assets/aistudio/Volikalcer_x_Klik_Galeri-2085.jpg_2b653f81.jpeg';
+export const HERO_IMAGE_URL = HERO_FALLBACK_IMAGE_URL;
 
 export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/F0Eeyn9AVPH563V2q1asVR';
 export const WHATSAPP_ADMIN_URL = 'https://wa.me/6289513258880';

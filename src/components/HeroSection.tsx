@@ -1,38 +1,122 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ExternalLink, MapPin, Users } from 'lucide-react';
 import {
   COMMUNITY_METRICS,
-  HERO_IMAGE_URL,
+  HERO_FALLBACK_IMAGE_URL,
+  HERO_VIDEO_URL,
   HOMEBASE_LABEL,
   LOGO_URL,
   RECLUB_URL,
   WHATSAPP_GROUP_URL,
 } from '../data/volikalcerData';
 
+interface NetworkConnection {
+  saveData?: boolean;
+  effectiveType?: 'slow-2g' | '2g' | '3g' | '4g';
+}
+
 export function HeroSection() {
-  const [imgError, setImgError] = useState(false);
+  const [fallbackImgError, setFallbackImgError] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const nav = navigator as Navigator & { connection?: NetworkConnection };
+    const connection = nav.connection;
+    const isSlowNetwork = Boolean(
+      connection?.saveData ||
+        connection?.effectiveType === 'slow-2g' ||
+        connection?.effectiveType === '2g'
+    );
+
+    if (prefersReducedMotion || isSlowNetwork) {
+      setShouldLoadVideo(false);
+      return;
+    }
+
+    // Jika koneksi lambat dan video belum siap diputar dalam 8 detik, pertahankan foto backup
+    const timeoutId = window.setTimeout(() => {
+      setIsVideoPlaying((playing) => {
+        if (!playing) {
+          setShouldLoadVideo(false);
+        }
+        return playing;
+      });
+    }, 8000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  const applyCinematicSlowMo = () => {
+    if (videoRef.current) {
+      videoRef.current.defaultPlaybackRate = 0.75;
+      videoRef.current.playbackRate = 0.75;
+    }
+  };
 
   return (
     <section className="relative bg-[#00193d] text-white overflow-hidden">
-      {/* Background 16:9 Action Photography with High-Contrast Scrim */}
+      {/* Background Video Slowmotion + Foto Backup Saat Jaringan Lambat */}
       <div className="absolute inset-0">
-        {!imgError ? (
+        {!fallbackImgError ? (
           <img
-            src={HERO_IMAGE_URL}
-            alt="Pertandingan komunitas VoliKalcer di lapangan indoor"
+            src={HERO_FALLBACK_IMAGE_URL}
+            alt="Kebersamaan komunitas VoliKalcer di lapangan indoor"
             referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover object-center opacity-50"
+            onError={() => setFallbackImgError(true)}
+            className="w-full h-full object-cover object-center opacity-55"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-[#00193d] via-[#0a2852] to-[#00122b]" />
         )}
+
+        {shouldLoadVideo && (
+          <video
+            ref={videoRef}
+            src={HERO_VIDEO_URL}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={HERO_FALLBACK_IMAGE_URL}
+            onLoadedMetadata={applyCinematicSlowMo}
+            onPlay={applyCinematicSlowMo}
+            onPlaying={() => {
+              applyCinematicSlowMo();
+              setIsVideoPlaying(true);
+            }}
+            onCanPlay={() => {
+              applyCinematicSlowMo();
+              if (videoRef.current && videoRef.current.paused) {
+                videoRef.current.play().catch(() => {
+                  setShouldLoadVideo(false);
+                });
+              }
+            }}
+            onError={() => {
+              setIsVideoPlaying(false);
+              setShouldLoadVideo(false);
+            }}
+            aria-hidden="true"
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
+              isVideoPlaying ? 'opacity-55' : 'opacity-0'
+            }`}
+          />
+        )}
+
+        {/* Cinematic Navy Scrim agar teks tetap tajam dan mudah dibaca */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#00193d] via-[#00193d]/88 to-[#00193d]/55"
+          className="absolute inset-0 bg-gradient-to-r from-[#00193d]/95 via-[#00193d]/82 to-[#00193d]/48"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#00122b] via-transparent to-[#00193d]/40"
+          className="absolute inset-0 bg-gradient-to-t from-[#00122b] via-transparent to-[#00193d]/45"
           aria-hidden="true"
         />
       </div>
