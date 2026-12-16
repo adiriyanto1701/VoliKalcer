@@ -34,8 +34,14 @@ export function PartnershipSection() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (contactName.trim().length < 2 || organization.trim().length < 2) {
-      setErrorMsg('Mohon lengkapi nama lengkap dan nama brand atau instansi.');
+    if (
+      !contactName.trim() ||
+      !organization.trim() ||
+      !email.trim() ||
+      !phone.trim() ||
+      !message.trim()
+    ) {
+      setErrorMsg('Mohon lengkapi seluruh kolom isian sebelum melanjutkan.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -43,12 +49,8 @@ export function PartnershipSection() {
       return;
     }
     const cleanedPhone = phone.replace(/\s|-/g, '');
-    if (!/^(\+62|62|0)8[1-9][0-9]{7,11}$/.test(cleanedPhone)) {
-      setErrorMsg('Nomor WhatsApp belum valid. Gunakan awalan 08 atau +628.');
-      return;
-    }
-    if (message.trim().length < 5) {
-      setErrorMsg('Mohon isi ringkasan rencana kolaborasi minimal 5 karakter.');
+    if (!/^[+0-9()]{3,20}$/.test(cleanedPhone)) {
+      setErrorMsg('Nomor WhatsApp hanya boleh berisi angka.');
       return;
     }
 
@@ -101,7 +103,7 @@ export function PartnershipSection() {
           </div>
 
           <div
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4"
             role="tablist"
             aria-label="Daftar brand kolaborator VoliKalcer"
           >
@@ -114,7 +116,7 @@ export function PartnershipSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedBrandId(brand.id)}
-                  className={`p-5 rounded-xl border text-left transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer ${
+                  className={`p-4 sm:p-5 rounded-xl border text-left transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer ${
                     isSelected
                       ? 'bg-[#00193d] border-[#00193d] text-white'
                       : 'bg-[#F8F9FB] border-slate-200 text-[#00193d] hover:border-[#00193d]/40'
@@ -267,39 +269,62 @@ export function PartnershipSection() {
               </p>
 
               {waRedirectUrl ? (
-                <div className="bg-white border border-emerald-200 rounded-lg p-6 space-y-4">
+                <div className="bg-white border border-emerald-200 rounded-lg p-5 sm:p-6 space-y-5">
                   <div className="flex items-start gap-3 text-emerald-700">
                     <CheckCircle2 className="w-6 h-6 shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-base">Pesan Kerja Sama Siap Dikirim</h4>
-                      <p className="text-sm text-slate-600 mt-1">
-                        Terima kasih, <span className="font-semibold text-[#00193d]">{contactName}</span>{' '}
-                        dari <span className="font-semibold text-[#00193d]">{organization}</span>.
-                        Jika jendela WhatsApp belum terbuka otomatis, klik tombol di bawah untuk
-                        mengirim pesan terisi otomatis ke tim VoliKalcer.
+                      <h4 className="font-bold text-base text-[#00193d]">
+                        Ringkasan Pengajuan Kerja Sama
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        Data Anda sudah dirangkum dan diarahkan ke WhatsApp Tim VoliKalcer. Jika
+                        tab WhatsApp belum terbuka otomatis, klik tombol di bawah.
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-3 pt-2">
+
+                  <dl className="bg-[#F8F9FB] border border-slate-200 rounded-lg p-4 space-y-2.5 text-xs sm:text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt className="font-semibold text-slate-500">Nama Lengkap</dt>
+                      <dd className="sm:col-span-2 font-medium text-[#00193d]">{contactName}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt className="font-semibold text-slate-500">Brand / Instansi</dt>
+                      <dd className="sm:col-span-2 font-medium text-[#00193d]">{organization}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt className="font-semibold text-slate-500">Email Resmi</dt>
+                      <dd className="sm:col-span-2 font-medium text-[#00193d]">{email}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt className="font-semibold text-slate-500">Nomor WhatsApp</dt>
+                      <dd className="sm:col-span-2 font-medium text-[#00193d]">{phone}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt className="font-semibold text-slate-500">Bentuk Kerja Sama</dt>
+                      <dd className="sm:col-span-2 font-medium text-[#00193d]">{partnerType}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 pt-1 border-t border-slate-200">
+                      <dt className="font-semibold text-slate-500">Rencana Kolaborasi</dt>
+                      <dd className="sm:col-span-2 text-[#00193d] whitespace-pre-line">
+                        {message}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="flex flex-col sm:flex-row gap-3">
                     <a
                       href={waRedirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-bold text-[#00193d] bg-[#ffc11e] hover:bg-[#ffd04d] rounded-md transition-colors"
                     >
-                      <span>Buka WhatsApp Sekarang</span>
+                      <span>Kirim ke WhatsApp Sekarang</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                     <button
                       type="button"
-                      onClick={() => {
-                        setWaRedirectUrl(null);
-                        setContactName('');
-                        setOrganization('');
-                        setEmail('');
-                        setPhone('');
-                        setMessage('');
-                      }}
+                      onClick={() => setWaRedirectUrl(null)}
                       className="py-2.5 px-4 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
                     >
                       Ubah Data

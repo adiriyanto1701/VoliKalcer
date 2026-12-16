@@ -12,7 +12,6 @@ interface ActivitiesSectionProps {
 }
 
 const CATEGORIES: ActivityCategory[] = [
-  'Semua',
   'Fun Game Session',
   'Intermediete up Session',
   'Coaching Clinic Session',
@@ -23,18 +22,15 @@ const CATEGORIES: ActivityCategory[] = [
 ];
 
 export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<ActivityCategory>('Semua');
+  const [activeCategory, setActiveCategory] = useState<ActivityCategory>('Fun Game Session');
 
-  const filtered =
-    activeCategory === 'Semua'
-      ? activities
-      : activities.filter((item) => item.category === activeCategory);
+  const filtered = activities.filter((item) => item.category === activeCategory);
 
   return (
     <section id="aktivitas" className="py-20 lg:py-24 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Full-Width Segmented Filter Controls */}
-        <div className="space-y-6 mb-12">
+        {/* Section Header + Segmented Category Buttons */}
+        <div className="space-y-6 mb-10">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#00193d]/70 mb-2">Rangkaian Aktivitas</p>
             <h2
@@ -48,7 +44,7 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
           <div
             className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F8F9FB] border border-slate-200 rounded-xl w-full lg:w-auto"
             role="tablist"
-            aria-label="Filter kategori aktivitas"
+            aria-label="Pilih kategori aktivitas"
           >
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -72,92 +68,45 @@ export function ActivitiesSection({ activities }: ActivitiesSectionProps) {
           </div>
         </div>
 
-        {/* Balanced Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((activity, idx) => {
-            const isAllMode = activeCategory === 'Semua';
-            const isFeatured = isAllMode && idx === 0;
-            const isWideClosing = isAllMode && idx === filtered.length - 1;
-
-            return (
-              <article
-                key={activity.id}
-                className={`rounded-xl border transition-colors duration-150 flex flex-col justify-between p-6 sm:p-7 ${
-                  isFeatured
-                    ? 'md:col-span-2 lg:col-span-2 bg-[#00193d] text-white border-[#00193d]'
-                    : isWideClosing
-                      ? 'lg:col-span-2 bg-[#F8F9FB] text-[#00193d] border-slate-200 hover:border-[#00193d]/35'
-                      : filtered.length === 1
-                        ? 'md:col-span-2 lg:col-span-3 bg-[#00193d] text-white border-[#00193d]'
-                        : 'bg-[#F8F9FB] text-[#00193d] border-slate-200 hover:border-[#00193d]/35'
-                }`}
-              >
-                <div>
-                  {/* Unboxed Metadata Header */}
-                  <div
-                    className={`flex flex-wrap items-center gap-2 text-xs font-medium mb-3 ${
-                      isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-slate-500'
-                    }`}
-                  >
-                    <span>{activity.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{activity.level}</span>
-                  </div>
-
-                  <h3
-                    className={`font-display text-2xl sm:text-3xl font-bold leading-tight mb-3 ${
-                      isFeatured || filtered.length === 1 ? 'text-white' : 'text-[#00193d]'
-                    }`}
-                  >
-                    {activity.title}
-                  </h3>
-
-                  <p
-                    className={`text-sm sm:text-base leading-relaxed mb-6 ${
-                      isFeatured || filtered.length === 1
-                        ? 'text-slate-200 max-w-2xl'
-                        : 'text-slate-600'
-                    }`}
-                  >
-                    {activity.description}
-                  </p>
+        {/* Selected Activity Detail Card */}
+        <div className="grid grid-cols-1 gap-6">
+          {filtered.map((activity) => (
+            <article
+              key={activity.id}
+              className="rounded-xl border border-[#00193d] bg-[#00193d] text-white transition-colors duration-150 flex flex-col justify-between p-6 sm:p-8"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-medium mb-3 text-[#ffc11e]">
+                  <span>{activity.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{activity.level}</span>
                 </div>
 
-                <div
-                  className={`pt-4 border-t space-y-2 text-sm ${
-                    isFeatured || filtered.length === 1
-                      ? 'border-white/15 text-slate-200'
-                      : 'border-slate-200 text-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Repeat
-                      className={`w-4 h-4 shrink-0 ${
-                        isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-[#00193d]'
-                      }`}
-                    />
-                    <span>{activity.frequency}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Layers
-                      className={`w-4 h-4 shrink-0 ${
-                        isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-[#00193d]'
-                      }`}
-                    />
-                    <span>{activity.format}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <MapPin
-                      className={`w-4 h-4 shrink-0 ${
-                        isFeatured || filtered.length === 1 ? 'text-[#ffc11e]' : 'text-[#00193d]'
-                      }`}
-                    />
-                    <span>{activity.area}</span>
-                  </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight mb-3 text-white">
+                  {activity.title}
+                </h3>
+
+                <p className="text-sm sm:text-base leading-relaxed mb-6 text-slate-200 max-w-3xl">
+                  {activity.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-200">
+                <div className="flex items-center gap-2.5">
+                  <Repeat className="w-4 h-4 shrink-0 text-[#ffc11e]" />
+                  <span>{activity.frequency}</span>
                 </div>
-              </article>
-            );
-          })}
+                <div className="flex items-center gap-2.5">
+                  <Layers className="w-4 h-4 shrink-0 text-[#ffc11e]" />
+                  <span>{activity.format}</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <MapPin className="w-4 h-4 shrink-0 text-[#ffc11e]" />
+                  <span>{activity.area}</span>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
 
         {/* Clean Community Join Bar */}

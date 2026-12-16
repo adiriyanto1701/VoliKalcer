@@ -7,22 +7,21 @@ import {
 } from '../data/volikalcerData';
 
 const GALLERY_FILTERS: GalleryCategory[] = [
-  'Semua',
   'Fun Game',
+  'Intermediete up',
   'Coaching',
   'Turnamen',
   'Hangout',
 ];
 
 export function GallerySocialSection() {
-  const [galleryFilter, setGalleryFilter] = useState<GalleryCategory>('Semua');
+  const [galleryFilter, setGalleryFilter] = useState<GalleryCategory>('Fun Game');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  const filteredPhotos: GalleryPhoto[] =
-    galleryFilter === 'Semua'
-      ? GALLERY_PHOTOS
-      : GALLERY_PHOTOS.filter((p) => p.category === galleryFilter);
+  const filteredPhotos: GalleryPhoto[] = GALLERY_PHOTOS.filter(
+    (p) => p.category === galleryFilter
+  );
 
   // Lightbox keyboard navigation
   useEffect(() => {
@@ -93,14 +92,15 @@ export function GallerySocialSection() {
           </div>
         </div>
 
-        {/* Asymmetric 3-Column Bento Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Clean Responsive Gallery Grid */}
+        <div
+          className={`grid gap-6 ${
+            filteredPhotos.length === 1
+              ? 'grid-cols-1 max-w-3xl'
+              : 'grid-cols-1 md:grid-cols-2'
+          }`}
+        >
           {filteredPhotos.map((photo, index) => {
-            const isWideLead = galleryFilter === 'Semua' && index === 0;
-            const isWideBanner =
-              galleryFilter === 'Semua' &&
-              filteredPhotos.length === 6 &&
-              index === 5;
             const hasFailed = failedImages[photo.id];
 
             return (
@@ -108,13 +108,7 @@ export function GallerySocialSection() {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                className={`group relative overflow-hidden rounded-xl border border-slate-200 bg-[#00193d] text-left cursor-pointer ${
-                  isWideLead
-                    ? 'md:col-span-2 aspect-[16/9] md:aspect-[2/1]'
-                    : isWideBanner
-                      ? 'md:col-span-2 lg:col-span-3 aspect-[16/9] md:aspect-[2/1] lg:aspect-[21/9]'
-                      : 'aspect-[4/3]'
-                }`}
+                className="group relative overflow-hidden rounded-xl border border-slate-200 bg-[#00193d] text-left cursor-pointer aspect-[16/10]"
               >
                 {!hasFailed ? (
                   <img
@@ -125,7 +119,7 @@ export function GallerySocialSection() {
                       setFailedImages((prev) => ({ ...prev, [photo.id]: true }))
                     }
                     className={`w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
-                      photo.imagePosition ?? (isWideLead ? 'object-[50%_45%]' : 'object-center')
+                      photo.imagePosition ?? 'object-center'
                     }`}
                   />
                 ) : (

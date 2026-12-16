@@ -1,7 +1,7 @@
-export const LOGO_URL = '/assets/aistudio/Logo_VoliKalcer__Remove_BG__216d7fb2.png';
+export const LOGO_URL = '/assets/aistudio/Logo_VoliKalcer__Remove_BG__216d7fb2.webp';
 export const HERO_VIDEO_URL = '/assets/aistudio/lv_0_20261216082909_c86954e5.mp4';
 export const HERO_FALLBACK_IMAGE_URL =
-  '/assets/aistudio/Volikalcer_x_Klik_Galeri-2085.jpg_2b653f81.jpeg';
+  '/assets/aistudio/Volikalcer_x_Klik_Galeri-2085.webp';
 export const HERO_IMAGE_URL = HERO_FALLBACK_IMAGE_URL;
 
 export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/F0Eeyn9AVPH563V2q1asVR';
@@ -14,13 +14,18 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@VoliKalcer';
 export const PARTNERSHIP_WA_NUMBER = '6289513258880';
 export const OFFICIAL_EMAIL = 'kalcersipaling@gmail.com';
 export const HOMEBASE_LABEL = 'Depok & Bogor';
-export const KALCER_BOARD_IMAGE_URL = '/assets/aistudio/kepengurusan_inti_nobg.png';
-export const ASICS_LOGO_URL = '/assets/aistudio/ASICS_SMSB_PERF_No_Tagline_8eafe5fa.png';
-export const FIXCH_LOGO_URL = '/assets/aistudio/Image_15-12-26_at_15.53_16f5dce4.jpeg';
-export const MBOK_DARMI_LOGO_URL = '/assets/aistudio/500PX_LOGO_DARMI_HD_f807f787.png';
-export const BEBEK_SLAMET_LOGO_URL = '/assets/aistudio/bebek_hj_slamet_logo.png';
-export const CLEO_LOGO_URL = '/assets/aistudio/LOGO_CLEO_2_51fc5cdd.png';
-export const TRANS7_LOGO_URL = '/assets/aistudio/Logo_Trans7_96265c87.png';
+export const KALCER_BOARD_IMAGE_URL = '/assets/aistudio/kepengurusan_inti_nobg.webp';
+export const ASICS_LOGO_URL = '/assets/aistudio/ASICS_SMSB_PERF_No_Tagline_8eafe5fa.webp';
+export const FIXCH_LOGO_URL = '/assets/aistudio/Logo_Fixch_71cf2691.webp';
+export const MBOK_DARMI_LOGO_URL = '/assets/aistudio/500PX_LOGO_DARMI_HD_f807f787.webp';
+export const BUKAN_OLAHRAGA_BIASA_LOGO_URL =
+  '/assets/aistudio/bukan_olahraga_biasa_logo.webp';
+export const BEBEK_SLAMET_LOGO_URL = '/assets/aistudio/bebek_hj_slamet_logo.webp';
+export const CLEO_LOGO_URL = '/assets/aistudio/LOGO_CLEO_2_51fc5cdd.webp';
+export const AYAM_GEPREK_MUKBANG_LOGO_URL =
+  '/assets/aistudio/ayam_geprek_mukbang_logo.webp';
+export const KLIK_GALERI_LOGO_URL = '/assets/aistudio/klik_galeri_logo.webp';
+export const TRANS7_LOGO_URL = '/assets/aistudio/Logo_Trans7_96265c87.webp';
 export const SCTV_LOGO_URL = '/assets/aistudio/SCTV_Logo.svg_0fb878d7.webp';
 
 export interface KalcerBoardMember {
@@ -52,7 +57,6 @@ export const KALCER_BOARD_MEMBERS: KalcerBoardMember[] = [
 ];
 
 export type ActivityCategory =
-  | 'Semua'
   | 'Fun Game Session'
   | 'Intermediete up Session'
   | 'Coaching Clinic Session'
@@ -64,7 +68,7 @@ export type ActivityCategory =
 export interface ActivityItem {
   id: string;
   title: string;
-  category: Exclude<ActivityCategory, 'Semua'>;
+  category: ActivityCategory;
   frequency: string;
   area: string;
   level: string;
@@ -73,12 +77,17 @@ export interface ActivityItem {
   featured?: boolean;
 }
 
-export type GalleryCategory = 'Semua' | 'Fun Game' | 'Coaching' | 'Turnamen' | 'Hangout';
+export type GalleryCategory =
+  | 'Fun Game'
+  | 'Intermediete up'
+  | 'Coaching'
+  | 'Turnamen'
+  | 'Hangout';
 
 export interface GalleryPhoto {
   id: string;
   title: string;
-  category: Exclude<GalleryCategory, 'Semua'>;
+  category: GalleryCategory;
   displayLabel?: string;
   date: string;
   location: string;
@@ -228,7 +237,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     displayLabel: 'Turnamen Internal',
     date: 'Tribute to Kalcer Loyalist',
     location: 'HomeBase Depok & Bogor',
-    imageUrl: '/assets/aistudio/Volikalcer_x_Klik_Galeri-2085.jpg_2b653f81.jpeg',
+    imageUrl: '/assets/aistudio/Volikalcer_x_Klik_Galeri-2085.webp',
     caption:
       'Momen kebersamaan para peserta Turnamen Internal Tribute to Kalcer Loyalist bersama VoliKalcer.',
     aspect: 'wide',
@@ -240,7 +249,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     displayLabel: 'Fun Game',
     date: 'Open Court',
     location: 'GOR Area Depok',
-    imageUrl: '/assets/aistudio/Klik_Galeri-1277_4e5f7c00.jpg',
+    imageUrl: '/assets/aistudio/Klik_Galeri-1277_4e5f7c00.webp',
     caption:
       'Momen kebersamaan dan tawa ceria di lapangan saat sesi Fun Game VoliKalcer.',
     aspect: 'standard',
@@ -253,7 +262,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     displayLabel: 'Coaching Clinic bersama Asics Indonesia',
     date: 'Coaching Clinic',
     location: 'HomeBase Depok & Bogor',
-    imageUrl: '/assets/aistudio/ratakanan-3830_8dd8419f.jpg',
+    imageUrl: '/assets/aistudio/ratakanan-3830_8dd8419f.webp',
     imagePosition: 'object-[50%_52%]',
     caption:
       'Sesi Exclusive Volleyball Coaching Clinic bersama ASICS Indonesia, Pelatih Bersertifikasi Nasional, dan Daffa Naufal M. (Atlet Nasional Indonesia & LavAni).',
@@ -262,11 +271,11 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-4',
     title: 'Jumpserve penentu kemenangan',
-    category: 'Turnamen',
+    category: 'Intermediete up',
     displayLabel: 'Intermediete Up',
     date: 'Intermediete Up',
     location: 'GOR Wilayah Bogor',
-    imageUrl: '/assets/aistudio/Klik_Galeri-0395.jpg_5328ed70.jpeg',
+    imageUrl: '/assets/aistudio/Klik_Galeri-0395.webp',
     imagePosition: 'object-[50%_32%]',
     caption:
       'Aksi jumpserve tajam pada sesi Intermediete Up VoliKalcer yang menjadi penentu kemenangan tim.',
@@ -279,7 +288,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     displayLabel: 'Volunteer crew event Hari Susu Sedunia',
     date: 'Hari Susu Sedunia',
     location: 'Kolaborasi Event',
-    imageUrl: '/assets/aistudio/Funwalk_Bagi_bagi_susu_2-145_c2588153.jpg',
+    imageUrl: '/assets/aistudio/Funwalk_Bagi_bagi_susu_2-145_c2588153.webp',
     imagePosition: 'object-[50%_38%]',
     caption:
       'Kolaborasi VoliKalcer sebagai Volunteer Crew Event pada peringatan Hari Susu Sedunia bersama Susu Mbok Darmi.',
@@ -293,7 +302,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     displayLabel: 'Turnamen Eksternal',
     date: 'SPEKTA x Bank BTN',
     location: 'Jakarta · Se-Jabodetabek',
-    imageUrl: '/assets/aistudio/SPEKTA_X_BTN_2025-12_4f8f9ede.JPG',
+    imageUrl: '/assets/aistudio/SPEKTA_X_BTN_2025-12_4f8f9ede.webp',
     imagePosition: 'object-[50%_48%]',
     caption:
       'Partisipasi VoliKalcer dalam Turnamen Eksternal antar komunitas se-Jabodetabek yang diselenggarakan oleh komunitas voli di Jakarta dan disponsori oleh Bank BTN.',
@@ -310,7 +319,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     title: 'Rekap Open Court Depok: 6 Set Tanpa Henti',
     caption:
       'Terima kasih buat seluruh tim yang meramaikan lapangan malam ini! Energi luar biasa dari poin pertama sampai akhir. #VolilagiVolilagi',
-    imageUrl: '/src/assets/images/gallery_fungame_court_1796185631036.jpg',
+    imageUrl: '/src/assets/images/gallery_fungame_court_1796185631036.webp',
     likes: 342,
     comments: [
       { author: 'nadia_set', text: 'Seru banget rotasi tim biru!', time: '1 jam lalu' },
@@ -327,7 +336,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     title: '3 Kesalahan Posisi Tangan Saat Passing Bawah',
     caption:
       'Masih sering bola mental ke samping waktu receive? Cek drill 60 detik bareng coach di sesi Coaching Clinic VoliKalcer.',
-    imageUrl: '/src/assets/images/gallery_coaching_drill_1796185631354.jpg',
+    imageUrl: '/src/assets/images/gallery_coaching_drill_1796185631354.webp',
     likes: 815,
     comments: [
       { author: 'bagas_vly', text: 'Baru sadar bahu aku selama ini kurang turun, makasih tipsnya!', time: '18 jam lalu' },
@@ -343,7 +352,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     title: 'Highlight Final Volilagi Cup: Rally 22 Sentuhan!',
     caption:
       'Tonton momen double block krusial dan rally terpanjang sepanjang sejarah turnamen komunitas VoliKalcer.',
-    imageUrl: '/src/assets/images/gallery_tournament_block_1796185631747.jpg',
+    imageUrl: '/src/assets/images/gallery_tournament_block_1796185631747.webp',
     likes: 496,
     comments: [
       { author: 'fajar_libero', text: 'Save di menit 04:12 gila sih refleksnya.', time: '3 hari lalu' },
@@ -411,7 +420,7 @@ export const BRAND_PARTNERS: BrandPartner[] = [
   {
     id: 'asics',
     name: 'ASICS',
-    role: 'Court Footwear & Gear Partner',
+    role: 'Mitra Resmi Sepatu & Perlengkapan Voli',
     program: 'Try-On Sepatu Voli & Coaching Clinic',
     year: '2025 – 2026',
     highlight:
@@ -420,7 +429,7 @@ export const BRAND_PARTNERS: BrandPartner[] = [
   {
     id: 'fixch',
     name: 'FIXCH',
-    role: 'Sportswear & Footwear Lokal',
+    role: 'Mitra Sepatu Voli Lokal Kebanggaan',
     program: '',
     year: '2025 – 2026',
     highlight:
@@ -429,16 +438,25 @@ export const BRAND_PARTNERS: BrandPartner[] = [
   {
     id: 'susu-mbok-darmi',
     name: 'Susu Mbok Darmi',
-    role: 'Fresh Dairy & Recovery Partner',
+    role: 'Mitra Nutrisi & Minuman Segar',
     program: 'Booth Nutrisi Post-Match Fun Game / Internal Turnamen',
     year: '2025 - 2026',
     highlight:
       'Kolaborasi berupa Fresh Money, Product dan Voucher untuk semua kegiatan yang diadakan VoliKalcer.',
   },
   {
+    id: 'bukan-olahraga-biasa',
+    name: 'Bukan Olahraga Biasa',
+    role: 'Klub Komunitas untuk Semua olahraga yang dibuat oleh Susu Mbok Darmi',
+    program: 'Klub Komunitas untuk Semua olahraga yang dibuat oleh Susu Mbok Darmi',
+    year: '2025 – 2026',
+    highlight:
+      'Kolaborasi berupa Fresh Money, Product dan Voucher untuk semua kegiatan yang diadakan VoliKalcer.',
+  },
+  {
     id: 'bebek-hj-slamet',
     name: 'Bebek Hj. Slamet',
-    role: 'Culinary & Community Hangout Partner',
+    role: 'Mitra Kuliner Utama',
     program: 'Konsumsi Turnamen Internal',
     year: '2025 – 2026',
     highlight:
@@ -447,11 +465,29 @@ export const BRAND_PARTNERS: BrandPartner[] = [
   {
     id: 'cleo',
     name: 'Cleo',
-    role: 'Official Hydration Partner',
+    role: 'Mitra Resmi Hidrasi',
     program: '',
     year: '2025 – 2026',
     highlight:
       'Kolaborasi berupa dukungan Suplai air minum murni di pinggir lapangan untuk seluruh kegiatan VoliKalcer.',
+  },
+  {
+    id: 'ayam-geprek-mukbang',
+    name: 'Ayam Geprek Mukbang',
+    role: 'Mitra Kuliner Utama',
+    program: 'Konsumsi Turnamen Internal',
+    year: '2025 – 2026',
+    highlight:
+      'Kolaborasi berupa dukungan konsumsi panitia dan tim peserta turnamen.',
+  },
+  {
+    id: 'klik-galeri',
+    name: 'Klik Galeri',
+    role: 'Fotografer & Videografer',
+    program: 'Fotografer & Videografer',
+    year: '2025 – 2026',
+    highlight:
+      'Kolaborasi berupa dokumentasi diseluruh kegiatan VoliKalcer.',
   },
 ];
 
@@ -505,7 +541,7 @@ export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
     subtitle: 'Pantau Info Sesi Host',
     description:
       'Gabung ke Grup WA Komunitas VoliKalcer dan pantau selalu sesi yang di-share oleh Host.',
-    imageUrl: '/src/assets/images/step_01_join_group_1797315982658.jpg',
+    imageUrl: '/src/assets/images/step_01_join_group_1797315982658.webp',
     actionLabel: 'Gabung Grup WA Komunitas',
     actionUrl: WA_SESI_GROUP_URL,
   },
@@ -515,7 +551,7 @@ export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
     subtitle: 'Pilih Sesi dari Grup WA',
     description:
       'Klik link Reclub yang di-share oleh host di Grup WA Komunitas VoliKalcer lalu klik Request.',
-    imageUrl: '/src/assets/images/step_02_reclub_request_1797316899709.jpg',
+    imageUrl: '/src/assets/images/step_02_reclub_request_1797316899709.webp',
   },
   {
     step: '03.',
@@ -523,7 +559,7 @@ export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
     subtitle: 'Dinaikkan oleh Host',
     description:
       'Peserta otomatis menjadi Requested yang nantinya akan dinaikkan oleh host menjadi Waitinglist.',
-    imageUrl: '/src/assets/images/step_03_requested_list_1797315983249.jpg',
+    imageUrl: '/src/assets/images/step_03_requested_list_1797315983249.webp',
   },
   {
     step: '04.',
@@ -531,7 +567,7 @@ export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
     subtitle: 'Sebelum Pembayaran',
     description:
       'Peserta dapat melakukan konfirmasi terlebih dahulu ke Host Fira sebelum melakukan pembayaran.',
-    imageUrl: '/src/assets/images/step_04_confirm_host_1797316899095.jpg',
+    imageUrl: '/src/assets/images/step_04_confirm_host_1797316899095.webp',
     actionLabel: 'Chat Host Fira',
     actionUrl: HOST_FIRA_WA_URL,
   },
@@ -541,7 +577,7 @@ export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
     subtitle: 'Verifikasi Host Berhasil',
     description:
       'Setelah proses verifikasi oleh Host Fira berhasil, peserta otomatis terdaftar menjadi partisipan.',
-    imageUrl: '/src/assets/images/step_05_verified_participant_1797316899748.jpg',
+    imageUrl: '/src/assets/images/step_05_verified_participant_1797316899748.webp',
   },
   {
     step: '06.',
@@ -549,7 +585,7 @@ export const HOW_TO_JOIN_STEPS: HowToJoinStep[] = [
     subtitle: 'Lokasi & Tanggal Tertera',
     description:
       'Peserta bisa langsung hadir sesuai dengan lokasi, hari, dan tanggal yang tertera di Reclub.',
-    imageUrl: '/src/assets/images/step_06_play_on_court_1797315984847.jpg',
+    imageUrl: '/src/assets/images/step_06_play_on_court_1797315984847.webp',
   },
 ];
 
