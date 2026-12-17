@@ -7,8 +7,8 @@ const NAV_LINKS = [
   { href: '#cara-mengikuti-sesi', label: 'Cara Mengikuti Sesi' },
   { href: '#aktivitas', label: 'Rangkaian Aktivitas' },
   { href: '#galeri', label: 'Galeri' },
-  { href: '#kerja-sama', label: 'Kerja Sama' },
   { href: '#ulasan', label: 'Ulasan' },
+  { href: '#kerja-sama', label: 'Kerja Sama' },
 ];
 
 export function Navbar() {

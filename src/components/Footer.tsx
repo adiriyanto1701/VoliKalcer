@@ -56,13 +56,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#kerja-sama" className="hover:text-[#ffc11e] transition-colors">
-                  Kerja Sama
+                <a href="#ulasan" className="hover:text-[#ffc11e] transition-colors">
+                  Ulasan
                 </a>
               </li>
               <li>
-                <a href="#ulasan" className="hover:text-[#ffc11e] transition-colors">
-                  Ulasan
+                <a href="#kerja-sama" className="hover:text-[#ffc11e] transition-colors">
+                  Kerja Sama
                 </a>
               </li>
             </ul>

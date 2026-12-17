@@ -26,8 +26,8 @@ export default function App() {
         <HowToJoinSection />
         <ActivitiesSection activities={ACTIVITIES} />
         <GallerySocialSection />
-        <PartnershipSection />
         <ReviewSection />
+        <PartnershipSection />
       </main>
 
       <Footer />

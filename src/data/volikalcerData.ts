@@ -601,12 +601,12 @@ export interface MemberReview {
 export const MEMBER_REVIEWS: MemberReview[] = [
   {
     id: 'rev-1',
-    name: 'Richard M. Putra',
-    role: 'Depok',
-    rating: 4,
-    photoUrl: '/assets/aistudio/reviewer_richard_m_putra.webp',
+    name: 'Fraditya Anugrah Perdana',
+    role: 'Bogor',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_fraditya.webp',
     quote:
-      'Sudah bagus banget. Bersyukur ada komunitas ini di area depok. Terima kasih sudah buat ini komunitas, Overall thanks sudh meluangkan waktu untuk bikin komunitas ini buat mas adi, mba zhafira, dan mas abshir.',
+      'Volikalcer adalah tempat buat main voli, kenal teman baru, dan ketawa bareng di lapangan. Makasih buat Adi, Zhafira, dan Abshir yang sudah meluangkan waktu dan tenaga supaya kita bisa rutin main bareng. Yang paling saya suka, mau servisnya masuk atau nyangkut di net, tetap ada yang kasih semangat. Semoga suasana kaya gini terus dijaga, biar siapa pun yang baru pertama ikut langsung pengin balik lagi. 🏐🙌',
   },
   {
     id: 'rev-2',
@@ -618,29 +618,11 @@ export const MEMBER_REVIEWS: MemberReview[] = [
   },
   {
     id: 'rev-3',
-    name: 'Bagas Ramadhan',
-    role: 'Anggota Intermediete Up · Depok',
-    rating: 5,
-    photoUrl: '/src/assets/images/reviewer_3_portrait_1797408697114.webp',
-    quote:
-      'Buat yang cari tempo permainan lebih serius, sesi Intermediete Up di sini terasa kompetitif tapi tetap sportif. Setiap rally kerasa energinya dan bikin makin termotivasi latihan.',
-  },
-  {
-    id: 'rev-4',
-    name: 'Sinta Maharani',
-    role: 'Peserta Turnamen Internal · Bogor',
-    rating: 5,
-    photoUrl: '/src/assets/images/reviewer_4_portrait_1797408700126.webp',
-    quote:
-      'Turnamen internalnya dikemas seru dengan pembagian tim yang adil. Ditambah dokumentasi foto keren dan dukungan booth sponsor di pinggir lapangan, rasanya seperti ikut liga sungguhan.',
-  },
-  {
-    id: 'rev-5',
-    name: 'Dimas Saputra',
-    role: 'Anggota Rutin · Depok & Bogor',
+    name: 'Richard M. Putra',
+    role: 'Depok',
     rating: 4,
-    photoUrl: '/src/assets/images/reviewer_5_portrait_1797408700794.webp',
+    photoUrl: '/assets/aistudio/reviewer_richard_m_putra.webp',
     quote:
-      'Jadwal latihannya konsisten setiap minggu dan info di grup WhatsApp selalu jelas. Harapannya ke depan makin banyak slot sesi di area perbatasan Bogor supaya makin mudah merapat.',
+      'Sudah bagus banget. Bersyukur ada komunitas ini di area depok. Terima kasih sudah buat ini komunitas, Overall thanks sudh meluangkan waktu untuk bikin komunitas ini buat mas adi, mba zhafira, dan mas abshir.',
   },
 ];

@@ -10,7 +10,7 @@ export function ReviewSection() {
   ).toFixed(1);
 
   return (
-    <section id="ulasan" className="py-20 lg:py-24 bg-[#F8F9FB] border-t border-slate-200">
+    <section id="ulasan" className="py-20 lg:py-24 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Overall Star Summary */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -41,10 +41,9 @@ export function ReviewSection() {
           </div>
         </div>
 
-        {/* 5-Card Graphic Editorial Grid: 2 Top Featured + 3 Bottom Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+        {/* 3-Column Symmetric Member Review Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {MEMBER_REVIEWS.map((review, index) => {
-            const isTopRow = index < 2;
             const isSpotlightNavy = index === 0;
             const hasPhotoFailed = failedPhotos[review.id];
             const initials = review.name
@@ -57,11 +56,9 @@ export function ReviewSection() {
               <article
                 key={review.id}
                 className={`rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 ${
-                  isTopRow ? 'lg:col-span-3' : 'lg:col-span-2'
-                } ${
                   isSpotlightNavy
                     ? 'bg-[#00193d] border-[#00193d] text-white'
-                    : 'bg-white border-slate-200 text-[#00193d] hover:border-[#00193d]/35'
+                    : 'bg-[#F8F9FB] border-slate-200 text-[#00193d] hover:border-[#00193d]/35'
                 }`}
               >
                 {/* Top Graphic: Member Portrait + Stars + Quote Mark */}
@@ -149,7 +146,7 @@ export function ReviewSection() {
                   className={`text-sm sm:text-base leading-relaxed pt-4 border-t ${
                     isSpotlightNavy
                       ? 'border-white/15 text-slate-200'
-                      : 'border-slate-100 text-slate-700'
+                      : 'border-slate-200 text-slate-700'
                   }`}
                 >
                   &ldquo;{review.quote}&rdquo;
