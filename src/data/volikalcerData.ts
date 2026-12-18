@@ -479,6 +479,13 @@ export const PARTNERSHIP_TRACKS = [
     description:
       'Kemitraan dengan pengelola GOR, lini apparel olahraga lokal, serta komunitas voli, kampus, atau korporasi untuk agenda sparing berkala.',
   },
+  {
+    index: '04.',
+    title: 'Kolaborasi Volikalcer & Ambassador',
+    metric: '35.000+ Penonton / Video',
+    description:
+      'Konten promosi Brand/ Product yang berkolaborasi dengan Ambassador Volikalcer, Serta penyebutan resmi di seluruh dokumentasi foto dan video media sosial.',
+  },
 ];
 
 export interface BrandPartner {
@@ -674,6 +681,15 @@ export interface MemberReview {
 
 export const MEMBER_REVIEWS: MemberReview[] = [
   {
+    id: 'rev-ikhsan',
+    name: 'Ikhsan Andi',
+    role: 'Depok',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_ikhsan_andi.webp',
+    quote:
+      'First of all, saya sangat berterima kasih dengan adanya Komunitas VoliKalcer, bukan sekedar wadah untuk bermain, melainkan sebagai tempat untuk saling berbagi pengalaman, membangun relasi serta mengembangkan potensi bagi setiap individu. Sooo, bagi kalian yang masih penasaran buat bergabung, silahkan join dan rasakan sensasinya!🙌🏽',
+  },
+  {
     id: 'rev-1',
     name: 'Tiara Destya Rahayu',
     role: 'Bogor',
@@ -698,7 +714,7 @@ export const MEMBER_REVIEWS: MemberReview[] = [
     rating: 5,
     photoUrl: '/assets/aistudio/reviewer_kesya_elisa.webp',
     quote:
-      'Volikalcer adalah komunitas olahraga yang sangat bermanfaat yang saya Rasa.\nKarena disaat jam kesibukan Pekerjaan personel volikalcer sendiri membuat jam latihan yang efektif bagi personel, dan kita juga bisa bertemu teman-teman baru dari beberapa Daerah\nKedepannya doa terbaik untuk komunitas ini semakin jaya dan solid.\nSaya mengajak kalian semua untuk join dalam komunitas volikalcer ini',
+      'Volikalcer adalah komunitas olahraga yang sangat bermanfaat yang saya Rasa, kita bisa bertemu teman-teman baru dari beberapa Daerah\nKedepannya doa terbaik untuk komunitas ini semakin jaya dan solid.\nSaya mengajak kalian semua untuk join dalam komunitas volikalcer ini',
   },
   {
     id: 'rev-4',
@@ -728,3 +744,105 @@ export const MEMBER_REVIEWS: MemberReview[] = [
       'Terima kasih kepada semua host dan admin yang sudah mengadakan sesi voli kalcer setiap minggunya, terimakasih juga kepada anggota yang sudah meramaikan setiap sesi. baik host ataupun member semuanya baik dan ramah banget, welcome kepada orang orang baru. semoga tetap menjadi anggota dan host yang kalcer 😎',
   },
 ];
+
+export interface AmbassadorPhoto {
+  id: string;
+  imageUrl: string;
+  caption: string;
+  imagePosition: string;
+}
+
+export interface AmbassadorAchievement {
+  id: string;
+  year: '2026' | '2025' | '2024' | '2023' | '2022';
+  medal: 'Emas' | 'Perak';
+  title: string;
+}
+
+export interface AmbassadorProfile {
+  name: string;
+  role: string;
+  photos: AmbassadorPhoto[];
+  achievements: AmbassadorAchievement[];
+}
+
+export const AMBASSADOR_PROFILE: AmbassadorProfile = {
+  name: 'Daffa Naufal Mauluddani',
+  role: 'Middle Blocker Tim Nasional Indonesia & Tim Proliga LavAni',
+  photos: [
+    {
+      id: 'daffa-timnas-flag',
+      imageUrl: '/assets/aistudio/daffa_timnas_flag.webp',
+      caption: 'Timnas Bola Voli Indonesia — SEA Games Vietnam',
+      imagePosition: 'object-[50%_72%]',
+    },
+    {
+      id: 'daffa-lavani-celebration',
+      imageUrl: '/assets/aistudio/daffa_lavani_celebration.webp',
+      caption: 'Selebrasi bersama Jakarta LavAni di Proliga',
+      imagePosition: 'object-[50%_22%]',
+    },
+    {
+      id: 'daffa-proliga-entrance',
+      imageUrl: '/assets/aistudio/daffa_proliga_entrance.webp',
+      caption: 'Panggung Grand Final Proliga bersama Jakarta LavAni',
+      imagePosition: 'object-[50%_40%]',
+    },
+    {
+      id: 'daffa-timnas-medal',
+      imageUrl: '/assets/aistudio/daffa_timnas_medal.webp',
+      caption: 'Seremonial Medali bersama Kontingen Timnas Indonesia',
+      imagePosition: 'object-[50%_38%]',
+    },
+    {
+      id: 'daffa-lavani-spike',
+      imageUrl: '/assets/aistudio/daffa_lavani_spike.webp',
+      caption: 'Aksi Quick Spike di atas net bersama LavAni',
+      imagePosition: 'object-[50%_18%]',
+    },
+  ],
+  achievements: [
+    { id: 'ach-2026-1', year: '2026', medal: 'Emas', title: 'Proliga 2026' },
+    { id: 'ach-2025-1', year: '2025', medal: 'Perak', title: 'Proliga 2025' },
+    {
+      id: 'ach-2024-1',
+      year: '2024',
+      medal: 'Emas',
+      title: 'Kejurnas Livoli Divisi Utama 2024 (tercatat ganda di nomor 19 & 21)',
+    },
+    { id: 'ach-2024-2', year: '2024', medal: 'Perak', title: 'Proliga 2024' },
+    { id: 'ach-2024-3', year: '2024', medal: 'Perak', title: 'Kapolri Cup 2024' },
+    { id: 'ach-2023-1', year: '2023', medal: 'Emas', title: 'Proliga 2023' },
+    {
+      id: 'ach-2023-2',
+      year: '2023',
+      medal: 'Emas',
+      title: 'SEA V League 2023 Series 1 (Indonesia)',
+    },
+    {
+      id: 'ach-2023-3',
+      year: '2023',
+      medal: 'Emas',
+      title: 'SEA V League 2023 Series 2 (Filipina)',
+    },
+    {
+      id: 'ach-2023-4',
+      year: '2023',
+      medal: 'Perak',
+      title: 'Kejurnas Livoli Divisi Utama 2023',
+    },
+    { id: 'ach-2022-1', year: '2022', medal: 'Emas', title: 'Proliga 2022' },
+    {
+      id: 'ach-2022-2',
+      year: '2022',
+      medal: 'Emas',
+      title: 'SEA Games Vietnam 2022',
+    },
+    {
+      id: 'ach-2022-3',
+      year: '2022',
+      medal: 'Emas',
+      title: 'Kejurda Livoli Divisi 1 2022',
+    },
+  ],
+};

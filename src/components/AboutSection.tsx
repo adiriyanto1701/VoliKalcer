@@ -1,11 +1,35 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, Medal, Trophy } from 'lucide-react';
 import {
   ABOUT_PILLARS,
+  AMBASSADOR_PROFILE,
   KALCER_BOARD_IMAGE_URL,
   KALCER_BOARD_MEMBERS,
   LOGO_URL,
 } from '../data/volikalcerData';
 
+const YEAR_FILTERS = ['Semua', '2026', '2025', '2024', '2023', '2022'] as const;
+type YearFilter = (typeof YEAR_FILTERS)[number];
+
 export function AboutSection() {
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [selectedYear, setSelectedYear] = useState<YearFilter>('Semua');
+
+  const photos = AMBASSADOR_PROFILE.photos;
+  const activePhoto = photos[activePhotoIndex] ?? photos[0];
+
+  const goldCount = AMBASSADOR_PROFILE.achievements.filter(
+    (a) => a.medal === 'Emas'
+  ).length;
+  const silverCount = AMBASSADOR_PROFILE.achievements.filter(
+    (a) => a.medal === 'Perak'
+  ).length;
+
+  const filteredAchievements =
+    selectedYear === 'Semua'
+      ? AMBASSADOR_PROFILE.achievements
+      : AMBASSADOR_PROFILE.achievements.filter((a) => a.year === selectedYear);
+
   return (
     <section id="tentang-kami" className="py-20 lg:py-24 bg-[#F8F9FB] text-[#00193d]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,6 +161,194 @@ export function AboutSection() {
                   </h4>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Ambassador VoliKalcer Section */}
+        <div className="mt-16 pt-14 border-t border-slate-200">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h3 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#00193d]">
+                Ambassador VoliKalcer
+              </h3>
+            </div>
+            <p className="text-sm text-slate-600 max-w-md">
+              Sosok atlet nasional yang turut membawa energi, inspirasi, dan standar permainan bagi
+              komunitas VoliKalcer.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#00193d] text-white border border-[#00193d] p-5 sm:p-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              {/* Left: Compact Interactive 5-Photo Spotlight */}
+              <div className="lg:col-span-5 space-y-2.5">
+                <div className="relative aspect-[5/4] w-full rounded-lg overflow-hidden bg-[#0a2852] border border-white/15">
+                  <img
+                    src={activePhoto.imageUrl}
+                    alt={`${AMBASSADOR_PROFILE.name} — ${activePhoto.caption}`}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover transition-opacity duration-200 ${activePhoto.imagePosition}`}
+                  />
+                  <div
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#00122b]/95 via-[#00122b]/50 to-transparent p-3.5 flex items-end justify-between gap-3"
+                  >
+                    <p className="text-xs font-medium text-slate-100 leading-snug">
+                      {activePhoto.caption}
+                    </p>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActivePhotoIndex(
+                            (prev) => (prev - 1 + photos.length) % photos.length
+                          )
+                        }
+                        aria-label="Foto ambassador sebelumnya"
+                        className="w-8 h-8 rounded-md bg-[#00193d]/85 border border-white/20 text-white hover:text-[#ffc11e] hover:border-[#ffc11e]/60 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActivePhotoIndex((prev) => (prev + 1) % photos.length)
+                        }
+                        aria-label="Foto ambassador berikutnya"
+                        className="w-8 h-8 rounded-md bg-[#00193d]/85 border border-white/20 text-white hover:text-[#ffc11e] hover:border-[#ffc11e]/60 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5-Thumbnail Selector Strip */}
+                <div className="grid grid-cols-5 gap-2">
+                  {photos.map((photo, idx) => {
+                    const isActive = idx === activePhotoIndex;
+                    return (
+                      <button
+                        key={photo.id}
+                        type="button"
+                        onClick={() => setActivePhotoIndex(idx)}
+                        aria-label={`Lihat foto: ${photo.caption}`}
+                        aria-pressed={isActive}
+                        className={`relative aspect-[4/3] rounded-md overflow-hidden border transition-all cursor-pointer ${
+                          isActive
+                            ? 'border-[#ffc11e] ring-2 ring-[#ffc11e]/35 opacity-100'
+                            : 'border-white/15 opacity-60 hover:opacity-95'
+                        }`}
+                      >
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.caption}
+                          referrerPolicy="no-referrer"
+                          className={`w-full h-full object-cover ${photo.imagePosition}`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right: Identity, Summary & Compact Year-Tabbed Achievements */}
+              <div className="lg:col-span-7 flex flex-col justify-between">
+                <div>
+                  <h4 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-none">
+                    {AMBASSADOR_PROFILE.name}
+                  </h4>
+                  <p className="text-sm sm:text-base font-medium text-[#ffc11e] mt-1.5">
+                    {AMBASSADOR_PROFILE.role}
+                  </p>
+                </div>
+
+                {/* Summary & Year Tabs Row */}
+                <div className="my-4 py-3 border-y border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                    <span className="font-semibold text-white">
+                      Prestasi 5 Tahun Terakhir (2022–2026)
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-bold text-[#ffc11e] tabular-nums">
+                      {goldCount} Emas
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-bold text-slate-200 tabular-nums">
+                      {silverCount} Perak
+                    </span>
+                  </div>
+
+                  <div
+                    className="flex flex-wrap items-center gap-1 bg-[#00122b]/70 border border-white/10 p-1 rounded-md self-start sm:self-auto"
+                    role="tablist"
+                    aria-label="Filter tahun prestasi Daffa Naufal Mauluddani"
+                  >
+                    {YEAR_FILTERS.map((year) => {
+                      const isActive = selectedYear === year;
+                      return (
+                        <button
+                          key={year}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setSelectedYear(year)}
+                          className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0 ${
+                            isActive
+                              ? 'bg-[#ffc11e] text-[#00193d]'
+                              : 'text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          {year}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Compact Achievements Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                  {filteredAchievements.map((item) => {
+                    const isGold = item.medal === 'Emas';
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex items-start gap-2.5 py-1 border-b border-white/10"
+                      >
+                        {isGold ? (
+                          <Trophy
+                            className="w-4 h-4 text-[#ffc11e] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Medal
+                            className="w-4 h-4 text-slate-300 shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-mono tabular-nums leading-none mb-1">
+                            <span className="text-slate-400">{item.year}</span>
+                            <span className="text-white/30 mx-1.5" aria-hidden="true">
+                              ·
+                            </span>
+                            <span
+                              className={`font-semibold ${
+                                isGold ? 'text-[#ffc11e]' : 'text-slate-300'
+                              }`}
+                            >
+                              {item.medal}
+                            </span>
+                          </p>
+                          <p className="text-xs sm:text-sm font-medium text-slate-100 leading-snug">
+                            {item.title}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>

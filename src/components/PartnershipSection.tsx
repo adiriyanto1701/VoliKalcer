@@ -10,6 +10,7 @@ import { BrandLogoMark } from './BrandLogoMark';
 
 const PARTNERSHIP_TYPES = [
   'Sponsor Turnamen Internal & Turnamen Eksternal',
+  'Kolaborasi Promosi Ambassador VoliKalcer',
   'Brand Activation & Booth Lapangan',
   'Kolaborasi Apparel & Jersey',
   'Kemitraan Venue / GOR',
@@ -476,7 +477,7 @@ export function PartnershipSection() {
           onClick={() => setShowDeckModal(false)}
         >
           <div
-            className="w-full max-w-xl bg-white text-[#00193d] rounded-xl border border-slate-200 overflow-hidden"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white text-[#00193d] rounded-xl border border-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#00193d] text-white px-6 py-5 flex items-center justify-between">
@@ -500,15 +501,16 @@ export function PartnershipSection() {
               <div className="p-4 bg-[#F8F9FB] border border-slate-200 rounded-lg">
                 <p className="font-bold text-[#00193d]">Paket Main Partner (Turnamen Series)</p>
                 <p className="text-slate-600 mt-1">
-                  Co-branding nama turnamen, logo utama di jersey peserta, 4 sesi Reels kolaborasi,
-                  dan area booth eksklusif di GOR.
+                  Penempatan logo di jersey tim &amp; panitia, backdrop arena, banner pinggir
+                  lapangan, ad-libs MC selama acara, serta penyebutan resmi di seluruh dokumentasi
+                  foto dan video media sosial.
                 </p>
               </div>
               <div className="p-4 bg-[#F8F9FB] border border-slate-200 rounded-lg">
                 <p className="font-bold text-[#00193d]">Paket Weekly Court Activation</p>
                 <p className="text-slate-600 mt-1">
-                  Product sampling saat sesi Fun Game Kamis dan Selasa, banner lapangan, serta
-                  Instagram Story tag peserta.
+                  Product sampling saat sesi Fun mingguan, banner lapangan, serta Instagram Story tag
+                  peserta.
                 </p>
               </div>
               <div className="p-4 bg-[#F8F9FB] border border-slate-200 rounded-lg">
@@ -516,6 +518,16 @@ export function PartnershipSection() {
                 <p className="text-slate-600 mt-1">
                   Penyelenggaraan friendly match lengkap dengan wasit, dokumentasi foto, dan
                   koordinator lapangan VoliKalcer.
+                </p>
+              </div>
+              <div className="p-4 bg-[#00193d] text-white border border-[#00193d] rounded-lg">
+                <p className="font-bold text-[#ffc11e]">
+                  Paket Promosi Ambassador VoliKalcer (Daffa Naufal Mauluddani)
+                </p>
+                <p className="text-slate-200 mt-1">
+                  Program kolaborasi promosi produk atau brand bersama Ambassador VoliKalcer dengan
+                  benefit penyebutan resmi di seluruh dokumentasi foto dan video media sosial melalui
+                  kolaborasi akun resmi Ambassador dan VoliKalcer (Collaboration).
                 </p>
               </div>
 
