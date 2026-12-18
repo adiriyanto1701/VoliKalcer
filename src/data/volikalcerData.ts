@@ -711,6 +711,15 @@ export const MEMBER_REVIEWS: MemberReview[] = [
   },
   {
     id: 'rev-5',
+    name: 'Casiedly',
+    role: 'Bogor',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_casiedly.webp',
+    quote:
+      'Makasih udah handle sesi, jadwal, dan tim secara merata. Dan juga selalu ngerangkul semuanya tanpa membeda-bedakan mana yang jago sama ngga😇🫰🏻tetap semangat',
+  },
+  {
+    id: 'rev-6',
     name: 'Steven Alexander',
     role: 'Bekasi',
     rating: 5,
