@@ -32,7 +32,6 @@ export interface KalcerBoardMember {
   id: string;
   name: string;
   role: string;
-  jerseyNumber: string;
 }
 
 export const KALCER_BOARD_MEMBERS: KalcerBoardMember[] = [
@@ -40,19 +39,16 @@ export const KALCER_BOARD_MEMBERS: KalcerBoardMember[] = [
     id: 'm-adi-r',
     name: 'M. Adi R.',
     role: 'Pendiri VoliKalcer',
-    jerseyNumber: '#12',
   },
   {
     id: 'abshir-mh',
     name: 'Abshir M.H.',
     role: 'Wakil Pendiri VoliKalcer',
-    jerseyNumber: '#11',
   },
   {
     id: 'zhafira-ni',
     name: 'Zhafira N.I.',
     role: 'Kepala Operasional',
-    jerseyNumber: '#20',
   },
 ];
 

@@ -119,20 +119,13 @@ export function AboutSection() {
                       : 'bg-white text-[#00193d] border-slate-200'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3 mb-1.5">
+                  <div className="mb-1.5">
                     <span
                       className={`text-xs font-semibold ${
                         index === 0 ? 'text-[#ffc11e]' : 'text-[#eab00e]'
                       }`}
                     >
                       {member.role}
-                    </span>
-                    <span
-                      className={`font-mono text-xs font-semibold tabular-nums ${
-                        index === 0 ? 'text-slate-300' : 'text-slate-400'
-                      }`}
-                    >
-                      {member.jerseyNumber}
                     </span>
                   </div>
                   <h4

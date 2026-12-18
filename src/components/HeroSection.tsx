@@ -122,7 +122,7 @@ export function HeroSection() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 lg:pt-20 lg:pb-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 lg:pt-16 lg:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Editorial Pitch */}
           <div className="lg:col-span-7 flex flex-col justify-center">
@@ -167,23 +167,6 @@ export function HeroSection() {
                 <span>Reclub</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
-            </div>
-
-            {/* Running Text below "Mari bergabung bersama kami" */}
-            <div
-              className="mt-5 w-full overflow-hidden border-y border-white/15 bg-[#00122b]/55 py-2.5 rounded-md"
-              aria-label="Program kegiatan VoliKalcer: Fun Game, Intermediete up Game, Coaching Clinic, Internal Turnamen, External Turnamen, Pertandingan Persahabatan, Pekerjaan Freelance"
-            >
-              <div className="animate-marquee text-xs sm:text-sm font-medium tracking-wide text-[#ffc11e] whitespace-nowrap">
-                <span className="pr-8">
-                  Fun Game - Intermediete up Game - Coaching Clinic - Internal Turnamen - External
-                  Turnamen - Pertandingan Persahabatan - Pekerjaan Freelance.
-                </span>
-                <span className="pr-8" aria-hidden="true">
-                  Fun Game - Intermediete up Game - Coaching Clinic - Internal Turnamen - External
-                  Turnamen - Pertandingan Persahabatan - Pekerjaan Freelance.
-                </span>
-              </div>
             </div>
           </div>
 
@@ -234,9 +217,60 @@ export function HeroSection() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Full-Width 4-Column Proof Strip */}
-        <div className="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      {/* Full-Width Kinetic Athletic Ticker Band */}
+      <div
+        className="marquee-wrapper relative w-full overflow-hidden border-y border-[#ffc11e]/25 bg-gradient-to-r from-[#00122b]/90 via-[#071f42]/85 to-[#00122b]/90 backdrop-blur-md py-3.5"
+        aria-label="Program kegiatan VoliKalcer: Fun Game, Intermediete Up, Coaching Clinic, Turnamen Internal, Turnamen Eksternal, Pertandingan Persahabatan, Pekerjaan Freelance"
+      >
+        <div className="w-full overflow-hidden marquee-fade-mask">
+          <div className="animate-marquee items-center">
+            {[0, 1].map((dupIndex) => (
+              <div
+                key={dupIndex}
+                aria-hidden={dupIndex === 1}
+                className="flex items-center shrink-0"
+              >
+                {[
+                  { label: 'Fun Game', accent: false },
+                  { label: 'Intermediete Up', accent: true },
+                  { label: 'Coaching Clinic', accent: false },
+                  { label: 'Turnamen Internal', accent: true },
+                  { label: 'Turnamen Eksternal', accent: false },
+                  { label: 'Pertandingan Persahabatan', accent: true },
+                  { label: 'Pekerjaan Freelance', accent: false },
+                ].map((item) => (
+                  <a
+                    key={`${dupIndex}-${item.label}`}
+                    href="#aktivitas"
+                    tabIndex={dupIndex === 1 ? -1 : undefined}
+                    className="group inline-flex items-center gap-4 px-5 sm:px-7 whitespace-nowrap shrink-0 transition-opacity duration-150"
+                  >
+                    <span
+                      className={`font-display text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-150 ${
+                        item.accent
+                          ? 'text-[#ffc11e] group-hover:text-white'
+                          : 'text-white group-hover:text-[#ffc11e]'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      className="ml-2 inline-block w-[2px] h-5 bg-[#ffc11e]/40 -skew-x-12"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Full-Width 4-Column Proof Strip */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-10 lg:pb-14">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {COMMUNITY_METRICS.map((item) => (
             <div key={item.label} className="space-y-1">
               <p className="font-display text-3xl sm:text-4xl font-extrabold text-[#ffc11e] tabular-nums">
