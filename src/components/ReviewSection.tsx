@@ -41,8 +41,8 @@ export function ReviewSection() {
           </div>
         </div>
 
-        {/* 3-Column Symmetric Member Review Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 5-Card Symmetric Member Review Grid (2+3 on desktop, 2+2+full on tablet) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
           {MEMBER_REVIEWS.map((review, index) => {
             const isSpotlightNavy = index === 0;
             const hasPhotoFailed = failedPhotos[review.id];
@@ -51,11 +51,17 @@ export function ReviewSection() {
               .slice(0, 2)
               .map((part) => part[0])
               .join('');
+            const colSpanClass =
+              index < 2
+                ? 'lg:col-span-3'
+                : index === 4
+                  ? 'md:col-span-2 lg:col-span-2'
+                  : 'lg:col-span-2';
 
             return (
               <article
                 key={review.id}
-                className={`rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 ${
+                className={`${colSpanClass} rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 ${
                   isSpotlightNavy
                     ? 'bg-[#00193d] border-[#00193d] text-white'
                     : 'bg-[#F8F9FB] border-slate-200 text-[#00193d] hover:border-[#00193d]/35'
@@ -143,7 +149,7 @@ export function ReviewSection() {
 
                 {/* Quote Review Body */}
                 <blockquote
-                  className={`text-sm sm:text-base leading-relaxed pt-4 border-t ${
+                  className={`text-sm sm:text-base leading-relaxed pt-4 border-t whitespace-pre-line ${
                     isSpotlightNavy
                       ? 'border-white/15 text-slate-200'
                       : 'border-slate-200 text-slate-700'

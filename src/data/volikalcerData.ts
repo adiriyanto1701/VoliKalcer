@@ -601,28 +601,47 @@ export interface MemberReview {
 export const MEMBER_REVIEWS: MemberReview[] = [
   {
     id: 'rev-1',
+    name: 'Tiara Destya Rahayu',
+    role: 'Bogor',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_tiara_destya_rahayu.webp',
+    quote:
+      'Setelah menikah ikut merantau suami di bogor, bingung mau nyalurin hobi voli dimana? And then ketemu volikalcer yg isinya seumurann, baik baikk dan tempat volinya pun di jabodetabek which is naik krl murah udah nyampe, aaa so happy!',
+  },
+  {
+    id: 'rev-2',
     name: 'Fraditya Anugrah Perdana',
     role: 'Bogor',
     rating: 5,
     photoUrl: '/assets/aistudio/reviewer_fraditya.webp',
     quote:
-      'Volikalcer adalah tempat buat main voli, kenal teman baru, dan ketawa bareng di lapangan. Makasih buat Adi, Zhafira, dan Abshir yang sudah meluangkan waktu dan tenaga supaya kita bisa rutin main bareng. Yang paling saya suka, mau servisnya masuk atau nyangkut di net, tetap ada yang kasih semangat. Semoga suasana kaya gini terus dijaga, biar siapa pun yang baru pertama ikut langsung pengin balik lagi. 🏐🙌',
+      'Volikalcer adalah tempat buat main voli, kenal teman baru, dan ketawa bareng di lapangan, yang paling saya suka, mau servisnya masuk atau nyangkut di net, tetap ada yang kasih semangat. Semoga suasana kaya gini terus dijaga, biar siapa pun yang baru pertama ikut langsung pengin balik lagi. 🏐🙌',
   },
   {
-    id: 'rev-2',
+    id: 'rev-3',
     name: 'Steven Alexander',
     role: 'Bekasi',
     rating: 5,
     photoUrl: '/assets/aistudio/reviewer_steven_alexander.webp',
-    quote: 'Terima kasih sudah menjadi host yang kalcer 😎',
+    quote:
+      'Terima kasih kepada semua host dan admin yang sudah mengadakan sesi voli kalcer setiap minggunya, terimakasih juga kepada anggota yang sudah meramaikan setiap sesi. baik host ataupun member semuanya baik dan ramah banget, welcome kepada orang orang baru. semoga tetap menjadi anggota dan host yang kalcer 😎',
   },
   {
-    id: 'rev-3',
+    id: 'rev-4',
     name: 'Richard M. Putra',
     role: 'Depok',
-    rating: 4,
+    rating: 5,
     photoUrl: '/assets/aistudio/reviewer_richard_m_putra.webp',
     quote:
       'Sudah bagus banget. Bersyukur ada komunitas ini di area depok. Terima kasih sudah buat ini komunitas, Overall thanks sudh meluangkan waktu untuk bikin komunitas ini buat mas adi, mba zhafira, dan mas abshir.',
+  },
+  {
+    id: 'rev-5',
+    name: 'Kesya Elisa',
+    role: 'Depok',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_kesya_elisa.webp',
+    quote:
+      'Volikalcer adalah komunitas olahraga yang sangat bermanfaat yang saya Rasa.\nKarena disaat jam kesibukan Pekerjaan personel volikalcer sendiri membuat jam latihan yang efektif bagi personel, dan kita juga bisa bertemu teman-teman baru dari beberapa Daerah\nKedepannya doa terbaik untuk komunitas ini semakin jaya dan solid.\nSaya mengajak kalian semua untuk join dalam komunitas volikalcer ini',
   },
 ];
