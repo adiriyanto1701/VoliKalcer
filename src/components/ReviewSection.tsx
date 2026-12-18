@@ -1,19 +1,45 @@
-import { useState } from 'react';
-import { Quote, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { MEMBER_REVIEWS } from '../data/volikalcerData';
 
 export function ReviewSection() {
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const averageRating = (
     MEMBER_REVIEWS.reduce((sum, item) => sum + item.rating, 0) / MEMBER_REVIEWS.length
   ).toFixed(1);
 
+  const updateScrollButtons = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, []);
+
+  const handleScrollBy = (direction: 'left' | 'right') => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.8, 320);
+    el.scrollBy({
+      left: direction === 'left' ? -step : step,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section id="ulasan" className="py-20 lg:py-24 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Overall Star Summary */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        {/* Section Header + Overall Star Summary + Scroll Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#00193d]/70 mb-2">Ulasan Anggota</p>
             <h2
@@ -24,7 +50,7 @@ export function ReviewSection() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-4 self-start lg:self-auto">
+          <div className="flex items-center justify-between lg:justify-end gap-6 self-stretch lg:self-auto">
             <div className="text-left lg:text-right">
               <div className="flex items-center lg:justify-end gap-1 mb-1" aria-hidden="true">
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -38,11 +64,38 @@ export function ReviewSection() {
                 Berdasarkan {MEMBER_REVIEWS.length} ulasan anggota
               </p>
             </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleScrollBy('left')}
+                disabled={!canScrollLeft}
+                aria-label="Geser ulasan ke kiri"
+                className="w-11 h-11 rounded-lg border border-slate-200 bg-[#F8F9FB] text-[#00193d] flex items-center justify-center transition-colors duration-150 hover:border-[#00193d] hover:bg-[#00193d] hover:text-[#ffc11e] disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScrollBy('right')}
+                disabled={!canScrollRight}
+                aria-label="Geser ulasan ke kanan"
+                className="w-11 h-11 rounded-lg border border-slate-200 bg-[#F8F9FB] text-[#00193d] flex items-center justify-center transition-colors duration-150 hover:border-[#00193d] hover:bg-[#00193d] hover:text-[#ffc11e] disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* 6-Card Symmetric Member Review Grid (3x2 on desktop, 2x3 on tablet) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Horizontal Scrollable Member Reviews */}
+        <div
+          ref={scrollContainerRef}
+          onScroll={updateScrollButtons}
+          className="review-scrollbar flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5"
+          role="region"
+          aria-label="Daftar ulasan anggota VoliKalcer yang dapat digeser ke samping"
+        >
           {MEMBER_REVIEWS.map((review, index) => {
             const isSpotlightNavy = index === 0;
             const hasPhotoFailed = failedPhotos[review.id];
@@ -55,7 +108,7 @@ export function ReviewSection() {
             return (
               <article
                 key={review.id}
-                className={`rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 ${
+                className={`w-[85vw] max-w-[360px] sm:w-[380px] sm:max-w-none md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 snap-start rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 ${
                   isSpotlightNavy
                     ? 'bg-[#00193d] border-[#00193d] text-white'
                     : 'bg-[#F8F9FB] border-slate-200 text-[#00193d] hover:border-[#00193d]/35'
