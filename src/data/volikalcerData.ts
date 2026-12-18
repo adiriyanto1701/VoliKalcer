@@ -255,6 +255,71 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     aspect: 'standard',
   },
   {
+    id: 'gal-7',
+    title: 'Bola aja dikejar apalagi kamu',
+    category: 'Fun Game',
+    displayLabel: 'Fun Game',
+    date: 'Open Court',
+    location: 'GOR Area Depok & Bogor',
+    imageUrl: '/assets/aistudio/fun_game_bola_dikejar.webp',
+    imagePosition: 'object-[50%_30%]',
+    caption:
+      'Totalitas mengejar bola di setiap reli pada sesi Fun Game VoliKalcer — bola aja dikejar, apalagi kamu.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-8',
+    title: 'Sudah siap passing bola, tapi takutnya yang datang malah passing janji manis.',
+    category: 'Fun Game',
+    displayLabel: 'Fun Game',
+    date: 'Open Court',
+    location: 'GOR Area Depok & Bogor',
+    imageUrl: '/assets/aistudio/fun_game_passing_janji_manis.webp',
+    imagePosition: 'object-[50%_45%]',
+    caption:
+      'Momen siap siaga menerima passing bola saat sesi Fun Game VoliKalcer berlangsung.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-10',
+    title: 'Udah Kalcer belum ?',
+    category: 'Fun Game',
+    displayLabel: 'Fun Game',
+    date: 'Open Court',
+    location: 'GOR Area Depok & Bogor',
+    imageUrl: '/assets/aistudio/fun_game_udah_kalcer_belum.webp',
+    imagePosition: 'object-[50%_62%]',
+    caption:
+      'Gaya santai dan totalitas di pinggir lapangan saat sesi Fun Game VoliKalcer — udah kalcer belum?',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-11',
+    title: 'Walaupun gaya tengil, tapi passing boleh diadu. HiHu',
+    category: 'Fun Game',
+    displayLabel: 'Fun Game',
+    date: 'Open Court',
+    location: 'GOR Area Depok & Bogor',
+    imageUrl: '/assets/aistudio/fun_game_gaya_tengil_passing.webp',
+    imagePosition: 'object-[50%_38%]',
+    caption:
+      'Ekspresi ceria dan santai di lapangan saat sesi Fun Game VoliKalcer — gaya boleh tengil, passing tetap andal.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-12',
+    title: 'Skor boleh jauh, tapi harus tetap semangat YGY.',
+    category: 'Fun Game',
+    displayLabel: 'Fun Game',
+    date: 'Open Court',
+    location: 'GOR Area Depok & Bogor',
+    imageUrl: '/assets/aistudio/fun_game_semangat_ygy.webp',
+    imagePosition: 'object-[50%_38%]',
+    caption:
+      'Tetap tersenyum, bertepuk tangan, dan memberi semangat di tengah lapangan saat sesi Fun Game VoliKalcer.',
+    aspect: 'standard',
+  },
+  {
     id: 'gal-3',
     title:
       'Exclusive Volleyball Coaching Clinic bersama Pelatih Bersertifikasi Nasional & Daffa Naufal M. (Atlet Nasional Indonesia & LavAni)',
@@ -279,6 +344,19 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imagePosition: 'object-[50%_32%]',
     caption:
       'Aksi jumpserve tajam pada sesi Intermediete Up VoliKalcer yang menjadi penentu kemenangan tim.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-9',
+    title: 'Lompat setinggi mungkin, tapi ekspektasi ke dia masih lebih tinggi dari atap GOR.',
+    category: 'Intermediete up',
+    displayLabel: 'Intermediete Up',
+    date: 'Intermediete Up',
+    location: 'GOR Wilayah Depok & Bogor',
+    imageUrl: '/assets/aistudio/fun_game_spike_net.webp',
+    imagePosition: 'object-[50%_15%]',
+    caption:
+      'Aksi lompatan spike setinggi mungkin di atas net pada sesi Intermediete Up VoliKalcer.',
     aspect: 'standard',
   },
   {
@@ -619,12 +697,12 @@ export const MEMBER_REVIEWS: MemberReview[] = [
   },
   {
     id: 'rev-3',
-    name: 'Steven Alexander',
-    role: 'Bekasi',
+    name: 'Kesya Elisa',
+    role: 'Depok',
     rating: 5,
-    photoUrl: '/assets/aistudio/reviewer_steven_alexander.webp',
+    photoUrl: '/assets/aistudio/reviewer_kesya_elisa.webp',
     quote:
-      'Terima kasih kepada semua host dan admin yang sudah mengadakan sesi voli kalcer setiap minggunya, terimakasih juga kepada anggota yang sudah meramaikan setiap sesi. baik host ataupun member semuanya baik dan ramah banget, welcome kepada orang orang baru. semoga tetap menjadi anggota dan host yang kalcer 😎',
+      'Volikalcer adalah komunitas olahraga yang sangat bermanfaat yang saya Rasa.\nKarena disaat jam kesibukan Pekerjaan personel volikalcer sendiri membuat jam latihan yang efektif bagi personel, dan kita juga bisa bertemu teman-teman baru dari beberapa Daerah\nKedepannya doa terbaik untuk komunitas ini semakin jaya dan solid.\nSaya mengajak kalian semua untuk join dalam komunitas volikalcer ini',
   },
   {
     id: 'rev-4',
@@ -637,11 +715,11 @@ export const MEMBER_REVIEWS: MemberReview[] = [
   },
   {
     id: 'rev-5',
-    name: 'Kesya Elisa',
-    role: 'Depok',
+    name: 'Steven Alexander',
+    role: 'Bekasi',
     rating: 5,
-    photoUrl: '/assets/aistudio/reviewer_kesya_elisa.webp',
+    photoUrl: '/assets/aistudio/reviewer_steven_alexander.webp',
     quote:
-      'Volikalcer adalah komunitas olahraga yang sangat bermanfaat yang saya Rasa.\nKarena disaat jam kesibukan Pekerjaan personel volikalcer sendiri membuat jam latihan yang efektif bagi personel, dan kita juga bisa bertemu teman-teman baru dari beberapa Daerah\nKedepannya doa terbaik untuk komunitas ini semakin jaya dan solid.\nSaya mengajak kalian semua untuk join dalam komunitas volikalcer ini',
+      'Terima kasih kepada semua host dan admin yang sudah mengadakan sesi voli kalcer setiap minggunya, terimakasih juga kepada anggota yang sudah meramaikan setiap sesi. baik host ataupun member semuanya baik dan ramah banget, welcome kepada orang orang baru. semoga tetap menjadi anggota dan host yang kalcer 😎',
   },
 ];

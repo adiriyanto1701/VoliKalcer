@@ -97,18 +97,32 @@ export function GallerySocialSection() {
           className={`grid gap-6 ${
             filteredPhotos.length === 1
               ? 'grid-cols-1 max-w-3xl'
-              : 'grid-cols-1 md:grid-cols-2'
+              : filteredPhotos.length === 3 || filteredPhotos.length === 6
+                ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                : filteredPhotos.length === 5
+                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-6'
+                  : 'grid-cols-1 md:grid-cols-2'
           }`}
         >
           {filteredPhotos.map((photo, index) => {
             const hasFailed = failedImages[photo.id];
+            const spanClass =
+              filteredPhotos.length === 3 && index === 2
+                ? 'md:col-span-2 lg:col-span-1'
+                : filteredPhotos.length === 5
+                  ? index < 2
+                    ? 'lg:col-span-3'
+                    : index === 4
+                      ? 'md:col-span-2 lg:col-span-2'
+                      : 'lg:col-span-2'
+                  : '';
 
             return (
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                className="group relative overflow-hidden rounded-xl border border-slate-200 bg-[#00193d] text-left cursor-pointer aspect-[16/10]"
+                className={`group relative overflow-hidden rounded-xl border border-slate-200 bg-[#00193d] text-left cursor-pointer aspect-[16/10] ${spanClass}`}
               >
                 {!hasFailed ? (
                   <img
