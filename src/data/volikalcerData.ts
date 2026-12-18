@@ -330,6 +330,19 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     aspect: 'standard',
   },
   {
+    id: 'gal-17',
+    title: 'Kegiatan Coaching clinic bersama atlit voli nasional',
+    category: 'Coaching',
+    displayLabel: 'Coaching Clinic bersama Daffa LavAni',
+    date: 'Coaching Clinic',
+    location: 'Kota Depok',
+    imageUrl: '/assets/aistudio/coaching_daffa_lavani.webp',
+    imagePosition: 'object-[50%_72%]',
+    caption:
+      'Kegiatan Coaching clinic VoliKalcer bersama atlet voli nasional Indonesia & Tim Proliga LavAni, Daffa Naufal Mauluddani.',
+    aspect: 'standard',
+  },
+  {
     id: 'gal-4',
     title: 'Jumpserve penentu kemenangan',
     category: 'Intermediete up',
@@ -381,6 +394,58 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     caption:
       'Partisipasi VoliKalcer dalam Turnamen Eksternal antar komunitas se-Jabodetabek yang diselenggarakan oleh komunitas voli di Jakarta dan disponsori oleh Bank BTN.',
     aspect: 'wide',
+  },
+  {
+    id: 'gal-13',
+    title: 'Turnamen dari Kolaborasi 5 Komunitas di Jakarta dan Depok untuk bersilaturahmi',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Eksternal',
+    date: 'Kolaborasi 5 Komunitas',
+    location: 'Jakarta & Depok',
+    imageUrl: '/assets/aistudio/turnamen_kolaborasi_5_komunitas.webp',
+    imagePosition: 'object-[50%_58%]',
+    caption:
+      'Kebersamaan tim VoliKalcer dalam Turnamen Eksternal kolaborasi 5 komunitas voli di Jakarta dan Depok untuk mempererat silaturahmi.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-14',
+    title: 'Battle of Kalcer People Vol. 2 — Turnamen Internal Resmi tahunan VoliKalcer',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Internal',
+    date: 'Battle of Kalcer People Vol. 2',
+    location: 'GOR Hasan Djojo · Kota Depok',
+    imageUrl: '/assets/aistudio/turnamen_battle_kalcer_vol2.webp',
+    imagePosition: 'object-[50%_58%]',
+    caption:
+      'Turnamen Internal Resmi tahunan VoliKalcer — Battle of Kalcer People Vol. 2 bersama seluruh peserta dan sponsor di Kota Depok.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-15',
+    title: 'Jteam Cup — Turnamen yang diadakan oleh Jirayut',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Eksternal',
+    date: 'Jteam Cup',
+    location: 'Jakarta · Turnamen Eksternal',
+    imageUrl: '/assets/aistudio/turnamen_jteam_cup_jirayut.webp',
+    imagePosition: 'object-[50%_45%]',
+    caption:
+      'Partisipasi tim VoliKalcer dalam Turnamen Eksternal Jteam Cup yang diadakan oleh Jirayut.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-16',
+    title: 'VoliKalcer Independence Day — Turnamen yang diadakan untuk merayakan HUT Indonesia',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Internal',
+    date: 'VoliKalcer Independence Day',
+    location: 'HomeBase Depok',
+    imageUrl: '/assets/aistudio/turnamen_independence_day.webp',
+    imagePosition: 'object-[50%_65%]',
+    caption:
+      'Momen kebersamaan Turnamen Internal VoliKalcer Independence Day yang diadakan untuk merayakan HUT Indonesia.',
+    aspect: 'standard',
   },
 ];
 
