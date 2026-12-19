@@ -11,6 +11,7 @@ const GALLERY_FILTERS: GalleryCategory[] = [
   'Intermediete up',
   'Coaching',
   'Turnamen',
+  'Pertandingan Persahabatan',
   'Hangout',
 ];
 
@@ -93,13 +94,24 @@ export function GallerySocialSection() {
         </div>
 
         {/* Clean Responsive Gallery Grid */}
+        {filteredPhotos.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+            <ImageIcon className="w-8 h-8 text-[#00193d]/35 mx-auto mb-3" />
+            <p className="font-display text-xl font-bold text-[#00193d]">
+              {galleryFilter}
+            </p>
+            <p className="text-sm text-slate-500 mt-1">
+              Dokumentasi foto untuk kategori ini akan segera ditambahkan.
+            </p>
+          </div>
+        ) : (
         <div
           className={`grid gap-6 ${
             filteredPhotos.length === 1
               ? 'grid-cols-1 max-w-3xl'
               : filteredPhotos.length === 3 || filteredPhotos.length === 6
                 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-                : filteredPhotos.length === 5
+                : filteredPhotos.length === 5 || filteredPhotos.length === 7
                   ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-6'
                   : 'grid-cols-1 md:grid-cols-2'
           }`}
@@ -115,7 +127,15 @@ export function GallerySocialSection() {
                     : index === 4
                       ? 'md:col-span-2 lg:col-span-2'
                       : 'lg:col-span-2'
-                  : '';
+                  : filteredPhotos.length === 7
+                    ? index < 2
+                      ? 'lg:col-span-3'
+                      : index < 5
+                        ? 'lg:col-span-2'
+                        : index === 6
+                          ? 'md:col-span-2 lg:col-span-3'
+                          : 'lg:col-span-3'
+                    : '';
 
             return (
               <button
@@ -167,6 +187,7 @@ export function GallerySocialSection() {
             );
           })}
         </div>
+        )}
       </div>
 
       {/* Lightbox Modal for Gallery */}

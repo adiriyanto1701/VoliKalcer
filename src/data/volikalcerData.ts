@@ -78,6 +78,7 @@ export type GalleryCategory =
   | 'Intermediete up'
   | 'Coaching'
   | 'Turnamen'
+  | 'Pertandingan Persahabatan'
   | 'Hangout';
 
 export interface GalleryPhoto {
@@ -447,6 +448,84 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
       'Momen kebersamaan Turnamen Internal VoliKalcer Independence Day yang diadakan untuk merayakan HUT Indonesia.',
     aspect: 'standard',
   },
+  {
+    id: 'gal-18',
+    title: 'Battle of Kalcer People Vol. 1 — Turnamen Internal Resmi tahunan VoliKalcer',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Internal',
+    date: 'Battle of Kalcer People Vol. 1',
+    location: 'HomeBase Depok',
+    imageUrl: '/assets/aistudio/turnamen_battle_kalcer_vol1.webp',
+    imagePosition: 'object-[50%_48%]',
+    caption:
+      'Turnamen Internal Resmi tahunan VoliKalcer — Battle of Kalcer People Vol. 1 bersama para pemenang podium dan sponsor.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-19',
+    title: 'VoliKalcer x VoliMulu x VoCi',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'VoliKalcer x VoliMulu x VoCi',
+    imageUrl: '/assets/aistudio/persahabatan_volimulu_voci.webp',
+    imagePosition: 'object-[50%_72%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan antara komunitas VoliKalcer, VoliMulu, dan VoCi.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-20',
+    title: 'VoliKalcer x IPB x Flamma',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'VoliKalcer x IPB x Flamma',
+    imageUrl: '/assets/aistudio/persahabatan_ipb_flamma.webp',
+    imagePosition: 'object-[50%_88%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan antara komunitas VoliKalcer, IPB, dan Flamma.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-21',
+    title: 'VoliKalcer x Rocket',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'VoliKalcer x Rocket',
+    imageUrl: '/assets/aistudio/persahabatan_rocket.webp',
+    imagePosition: 'object-[50%_72%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan antara komunitas VoliKalcer dan Rocket.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-22',
+    title: 'VoliKalcer x Pavens & Mavens',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'Tim Putra · GOR Hasan Djojo',
+    imageUrl: '/assets/aistudio/persahabatan_pavens.webp',
+    imagePosition: 'object-[50%_81%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan tim putra antara VoliKalcer dan Pavens & Mavens.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-23',
+    title: 'VoliKalcer x Pavens & Mavens',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'Tim Putri · GOR Hasan Djojo',
+    imageUrl: '/assets/aistudio/persahabatan_mavens.webp',
+    imagePosition: 'object-[50%_90%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan tim putri antara VoliKalcer dan Pavens & Mavens.',
+    aspect: 'standard',
+  },
 ];
 
 export const SOCIAL_POSTS: SocialPost[] = [
@@ -785,7 +864,7 @@ export const MEMBER_REVIEWS: MemberReview[] = [
     id: 'rev-4',
     name: 'Richard M. Putra',
     role: 'Depok',
-    rating: 5,
+    rating: 4,
     photoUrl: '/assets/aistudio/reviewer_richard_m_putra.webp',
     quote:
       'Sudah bagus banget. Bersyukur ada komunitas ini di area depok. Terima kasih sudah buat ini komunitas, Overall thanks sudh meluangkan waktu untuk bikin komunitas ini buat mas adi, mba zhafira, dan mas abshir.',
@@ -807,6 +886,24 @@ export const MEMBER_REVIEWS: MemberReview[] = [
     photoUrl: '/assets/aistudio/reviewer_steven_alexander.webp',
     quote:
       'Terima kasih kepada semua host dan admin yang sudah mengadakan sesi voli kalcer setiap minggunya, terimakasih juga kepada anggota yang sudah meramaikan setiap sesi. baik host ataupun member semuanya baik dan ramah banget, welcome kepada orang orang baru. semoga tetap menjadi anggota dan host yang kalcer 😎',
+  },
+  {
+    id: 'rev-nur-intan',
+    name: 'Nur Intan',
+    role: 'Depok',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_nur_intan.webp',
+    quote:
+      'Ikut Volikalcer tuh salah satu keputusan terbaik! 🫶🏐\nAwalnya cuma iseng pengen olahraga, eh malah dapet banyak temen baru, ketawa terus tiap latihan, dan pengalamannya nambah banget. Komunitasnya asik, nggak ada yang sok jago, semua saling support. Pokoknya buat yang mau main voli sambil have fun, wajib gabung Volikalcer!',
+  },
+  {
+    id: 'rev-cidep',
+    name: 'Cidep',
+    role: 'Depok',
+    rating: 4,
+    photoUrl: '/assets/aistudio/reviewer_cidep.webp',
+    quote:
+      'Volikalcer sebagai salah satu wadah voli bagi anak muda Depok (dan Bogor dan sekitarnya) terus jaga stabilitasnya. Tetap konsisten dalam membuka sesi dan jaga keadilan sosial bagi seluruh warga Kalcer.  Pertahankan yang selama ini sudah dijalankan. Boleh ditingkatkan apabila memungkinkan. Semangat para host!!!!',
   },
 ];
 
