@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Image as ImageIcon, X } from 'lucide-react';
 import {
   GALLERY_PHOTOS,
@@ -19,10 +19,48 @@ export function GallerySocialSection() {
   const [galleryFilter, setGalleryFilter] = useState<GalleryCategory>('Fun Game');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const filteredPhotos: GalleryPhoto[] = GALLERY_PHOTOS.filter(
     (p) => p.category === galleryFilter
   );
+  const isScrollable = filteredPhotos.length > 6;
+
+  const updateScrollButtons = () => {
+    const el = scrollContainerRef.current;
+    if (!el) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (el) {
+      el.scrollLeft = 0;
+    }
+    const rafId = window.requestAnimationFrame(updateScrollButtons);
+    window.addEventListener('resize', updateScrollButtons);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', updateScrollButtons);
+    };
+  }, [galleryFilter, filteredPhotos.length]);
+
+  const handleScrollBy = (direction: 'left' | 'right') => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.68, 300);
+    el.scrollBy({
+      left: direction === 'left' ? -step : step,
+      behavior: 'smooth',
+    });
+  };
 
   // Lightbox keyboard navigation
   useEffect(() => {
@@ -105,88 +143,124 @@ export function GallerySocialSection() {
             </p>
           </div>
         ) : (
-        <div
-          className={`grid gap-6 ${
-            filteredPhotos.length === 1
-              ? 'grid-cols-1 max-w-3xl'
-              : filteredPhotos.length === 3 || filteredPhotos.length === 6
-                ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-                : filteredPhotos.length === 5 || filteredPhotos.length === 7
-                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-6'
-                  : 'grid-cols-1 md:grid-cols-2'
-          }`}
-        >
-          {filteredPhotos.map((photo, index) => {
-            const hasFailed = failedImages[photo.id];
-            const spanClass =
-              filteredPhotos.length === 3 && index === 2
-                ? 'md:col-span-2 lg:col-span-1'
-                : filteredPhotos.length === 5
-                  ? index < 2
-                    ? 'lg:col-span-3'
-                    : index === 4
-                      ? 'md:col-span-2 lg:col-span-2'
-                      : 'lg:col-span-2'
-                  : filteredPhotos.length === 7
+        <>
+          {isScrollable && (
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <p className="text-xs sm:text-sm font-medium text-slate-600 tabular-nums">
+                Menampilkan 6 dari {filteredPhotos.length} foto · Geser ke samping untuk melihat
+                lainnya
+              </p>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleScrollBy('left')}
+                  disabled={!canScrollLeft}
+                  aria-label="Geser galeri ke kiri"
+                  className="w-10 h-10 rounded-lg border border-slate-200 bg-white text-[#00193d] flex items-center justify-center transition-colors duration-150 hover:border-[#00193d] hover:bg-[#00193d] hover:text-[#ffc11e] disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleScrollBy('right')}
+                  disabled={!canScrollRight}
+                  aria-label="Geser galeri ke kanan"
+                  className="w-10 h-10 rounded-lg border border-slate-200 bg-white text-[#00193d] flex items-center justify-center transition-colors duration-150 hover:border-[#00193d] hover:bg-[#00193d] hover:text-[#ffc11e] disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div
+            ref={isScrollable ? scrollContainerRef : undefined}
+            onScroll={isScrollable ? updateScrollButtons : undefined}
+            role={isScrollable ? 'region' : undefined}
+            aria-label={
+              isScrollable
+                ? `Galeri ${galleryFilter} yang dapat digeser ke samping`
+                : undefined
+            }
+            className={
+              isScrollable
+                ? 'review-scrollbar grid grid-rows-2 grid-flow-col gap-4 lg:gap-6 auto-cols-[85vw] sm:auto-cols-[calc(50%-8px)] md:auto-cols-[calc(33.333%-10.667px)] lg:auto-cols-[calc(33.333%-16px)] overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5'
+                : `grid gap-4 lg:gap-6 ${
+                    filteredPhotos.length === 1
+                      ? 'grid-cols-1 max-w-3xl'
+                      : filteredPhotos.length === 3 || filteredPhotos.length === 6
+                        ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+                        : filteredPhotos.length === 5
+                          ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-6'
+                          : 'grid-cols-1 md:grid-cols-2'
+                  }`
+            }
+          >
+            {filteredPhotos.map((photo, index) => {
+              const hasFailed = failedImages[photo.id];
+              const spanClass = isScrollable
+                ? 'snap-start'
+                : filteredPhotos.length === 3 && index === 2
+                  ? 'sm:col-span-2 md:col-span-1'
+                  : filteredPhotos.length === 5
                     ? index < 2
                       ? 'lg:col-span-3'
-                      : index < 5
-                        ? 'lg:col-span-2'
-                        : index === 6
-                          ? 'md:col-span-2 lg:col-span-3'
-                          : 'lg:col-span-3'
+                      : index === 4
+                        ? 'md:col-span-2 lg:col-span-2'
+                        : 'lg:col-span-2'
                     : '';
 
-            return (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => setLightboxIndex(index)}
-                className={`group relative overflow-hidden rounded-xl border border-slate-200 bg-[#00193d] text-left cursor-pointer aspect-[16/10] ${spanClass}`}
-              >
-                {!hasFailed ? (
-                  <img
-                    src={photo.imageUrl}
-                    alt={photo.title}
-                    referrerPolicy="no-referrer"
-                    onError={() =>
-                      setFailedImages((prev) => ({ ...prev, [photo.id]: true }))
-                    }
-                    className={`w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
-                      photo.imagePosition ?? 'object-center'
-                    }`}
+              return (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  className={`group relative overflow-hidden rounded-xl border border-slate-200 bg-[#00193d] text-left cursor-pointer w-full aspect-[16/10] ${spanClass}`}
+                >
+                  {!hasFailed ? (
+                    <img
+                      src={photo.imageUrl}
+                      alt={photo.title}
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [photo.id]: true }))
+                      }
+                      className={`w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
+                        photo.imagePosition ?? 'object-center'
+                      }`}
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-[#00193d] to-[#0a2852] flex flex-col items-center justify-center p-6 text-center text-white">
+                      <ImageIcon className="w-8 h-8 text-[#ffc11e] mb-2" />
+                      <span className="font-semibold text-sm">{photo.title}</span>
+                    </div>
+                  )}
+
+                  {/* Contrast Scrim */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#00122b]/90 via-[#00122b]/30 to-transparent"
+                    aria-hidden="true"
                   />
-                ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#00193d] to-[#0a2852] flex flex-col items-center justify-center p-6 text-center text-white">
-                    <ImageIcon className="w-8 h-8 text-[#ffc11e] mb-2" />
-                    <span className="font-semibold text-sm">{photo.title}</span>
+
+                  <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
+                    <p className="text-[11px] lg:text-xs font-medium text-[#ffc11e] mb-0.5 lg:mb-1">
+                      {photo.displayLabel ?? `${photo.category} · ${photo.date} · ${photo.location}`}
+                    </p>
+                    <h3
+                      className={`font-display font-bold text-white leading-snug ${
+                        photo.title.length > 60
+                          ? 'text-xs md:text-sm lg:text-base'
+                          : 'text-base md:text-lg lg:text-xl'
+                      }`}
+                    >
+                      {photo.title}
+                    </h3>
                   </div>
-                )}
-
-                {/* Contrast Scrim */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#00122b]/90 via-[#00122b]/30 to-transparent"
-                  aria-hidden="true"
-                />
-
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="text-xs font-medium text-[#ffc11e] mb-1">
-                    {photo.displayLabel ?? `${photo.category} · ${photo.date} · ${photo.location}`}
-                  </p>
-                  <h3
-                    className={`font-display font-bold text-white leading-snug ${
-                      photo.title.length > 60
-                        ? 'text-base sm:text-lg'
-                        : 'text-xl sm:text-2xl'
-                    }`}
-                  >
-                    {photo.title}
-                  </h3>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </div>
+        </>
         )}
       </div>
 

@@ -228,6 +228,32 @@ export const ACTIVITIES: ActivityItem[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: 'gal-18',
+    title: 'Battle of Kalcer People Vol. 1 — Turnamen Internal Resmi tahunan VoliKalcer',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Internal',
+    date: 'Battle of Kalcer People Vol. 1',
+    location: 'HomeBase Depok',
+    imageUrl: '/assets/aistudio/turnamen_battle_kalcer_vol1.webp',
+    imagePosition: 'object-[50%_48%]',
+    caption:
+      'Turnamen Internal Resmi tahunan VoliKalcer — Battle of Kalcer People Vol. 1 bersama para pemenang podium dan sponsor.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-14',
+    title: 'Battle of Kalcer People Vol. 2 — Turnamen Internal Resmi tahunan VoliKalcer',
+    category: 'Turnamen',
+    displayLabel: 'Turnamen Internal',
+    date: 'Battle of Kalcer People Vol. 2',
+    location: 'GOR Hasan Djojo · Kota Depok',
+    imageUrl: '/assets/aistudio/turnamen_battle_kalcer_vol2.webp',
+    imagePosition: 'object-[50%_58%]',
+    caption:
+      'Turnamen Internal Resmi tahunan VoliKalcer — Battle of Kalcer People Vol. 2 bersama seluruh peserta dan sponsor di Kota Depok.',
+    aspect: 'wide',
+  },
+  {
     id: 'gal-1',
     title: 'Tribute to Kalcer Loyalist',
     category: 'Turnamen',
@@ -410,19 +436,6 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     aspect: 'standard',
   },
   {
-    id: 'gal-14',
-    title: 'Battle of Kalcer People Vol. 2 — Turnamen Internal Resmi tahunan VoliKalcer',
-    category: 'Turnamen',
-    displayLabel: 'Turnamen Internal',
-    date: 'Battle of Kalcer People Vol. 2',
-    location: 'GOR Hasan Djojo · Kota Depok',
-    imageUrl: '/assets/aistudio/turnamen_battle_kalcer_vol2.webp',
-    imagePosition: 'object-[50%_58%]',
-    caption:
-      'Turnamen Internal Resmi tahunan VoliKalcer — Battle of Kalcer People Vol. 2 bersama seluruh peserta dan sponsor di Kota Depok.',
-    aspect: 'wide',
-  },
-  {
     id: 'gal-15',
     title: 'Jteam Cup — Turnamen yang diadakan oleh Jirayut',
     category: 'Turnamen',
@@ -449,16 +462,29 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     aspect: 'standard',
   },
   {
-    id: 'gal-18',
-    title: 'Battle of Kalcer People Vol. 1 — Turnamen Internal Resmi tahunan VoliKalcer',
-    category: 'Turnamen',
-    displayLabel: 'Turnamen Internal',
-    date: 'Battle of Kalcer People Vol. 1',
-    location: 'HomeBase Depok',
-    imageUrl: '/assets/aistudio/turnamen_battle_kalcer_vol1.webp',
-    imagePosition: 'object-[50%_48%]',
+    id: 'gal-24',
+    title: 'VoliKalcer x Pertamina Group',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'VoliKalcer x Pertamina Group',
+    imageUrl: '/assets/aistudio/persahabatan_pertamina_1.webp',
+    imagePosition: 'object-[50%_71%]',
     caption:
-      'Turnamen Internal Resmi tahunan VoliKalcer — Battle of Kalcer People Vol. 1 bersama para pemenang podium dan sponsor.',
+      'Momen kebersamaan Pertandingan Persahabatan antara komunitas VoliKalcer dan Pertamina Group.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-25',
+    title: 'VoliKalcer x Pertamina Group',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'VoliKalcer x Pertamina Group',
+    imageUrl: '/assets/aistudio/persahabatan_pertamina_2.webp',
+    imagePosition: 'object-[50%_81%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan sesi malam antara komunitas VoliKalcer dan Pertamina Group.',
     aspect: 'wide',
   },
   {
@@ -524,6 +550,45 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imagePosition: 'object-[50%_90%]',
     caption:
       'Momen kebersamaan Pertandingan Persahabatan tim putri antara VoliKalcer dan Mavens.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-26',
+    title: 'VoliKalcer x BBS',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'Tim Putra · VoliKalcer x BBS',
+    imageUrl: '/assets/aistudio/persahabatan_bbs.webp',
+    imagePosition: 'object-center',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan tim putra antara VoliKalcer dan BBS.',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-27',
+    title: 'VoliKalcer x NBA',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'Tim Putri · VoliKalcer x NBA',
+    imageUrl: '/assets/aistudio/persahabatan_nba.webp',
+    imagePosition: 'object-[50%_82%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan tim putri antara VoliKalcer dan NBA.',
+    aspect: 'standard',
+  },
+  {
+    id: 'gal-28',
+    title: 'VoliKalcer x VoliPoli',
+    category: 'Pertandingan Persahabatan',
+    displayLabel: 'Pertandingan Persahabatan',
+    date: 'Pertandingan Persahabatan',
+    location: 'VoliKalcer x VoliPoli',
+    imageUrl: '/assets/aistudio/persahabatan_volipoli.webp',
+    imagePosition: 'object-[50%_98%]',
+    caption:
+      'Momen kebersamaan Pertandingan Persahabatan antara komunitas VoliKalcer dan VoliPoli.',
     aspect: 'standard',
   },
 ];
