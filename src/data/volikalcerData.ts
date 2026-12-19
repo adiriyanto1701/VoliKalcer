@@ -970,6 +970,15 @@ export const MEMBER_REVIEWS: MemberReview[] = [
     quote:
       'Volikalcer sebagai salah satu wadah voli bagi anak muda Depok (dan Bogor dan sekitarnya) terus jaga stabilitasnya. Tetap konsisten dalam membuka sesi dan jaga keadilan sosial bagi seluruh warga Kalcer.  Pertahankan yang selama ini sudah dijalankan. Boleh ditingkatkan apabila memungkinkan. Semangat para host!!!!',
   },
+  {
+    id: 'rev-nuranisyah',
+    name: 'Nuranisyah Salsabillah',
+    role: 'Depok',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_nuranisyah_salsabillah.webp',
+    quote:
+      'VoliKalcer adalah komunitas wadah latihan setiap minggunya, kita punya tmn setiap pertemuannya, didalamnya jg terstruktur. Terimakasih untuk yang sudah membuat komunitas VoliKalcer ini kaka-kaka dari admin, host yg baik dan seru.',
+  },
 ];
 
 export interface AmbassadorPhoto {
