@@ -189,17 +189,17 @@ export function PartnershipSection() {
               {MEDIA_PARTNERS.map((media) => (
                 <div
                   key={media.id}
-                  className="bg-[#00193d] text-white rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border border-[#00193d]"
+                  className="bg-white text-[#00193d] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border border-slate-200"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-4">
-                      <BrandLogoMark brandId={media.id} isActive />
+                      <BrandLogoMark brandId={media.id} />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-[#ffc11e]">
+                      <p className="text-xs font-semibold text-[#c99200]">
                         {media.role} · {media.program} · {media.year}
                       </p>
-                      <p className="text-sm text-slate-200 leading-relaxed">
+                      <p className="text-sm text-slate-600 leading-relaxed">
                         {media.highlight}
                       </p>
                     </div>

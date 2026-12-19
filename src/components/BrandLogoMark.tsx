@@ -100,7 +100,9 @@ export function BrandLogoMark({ brandId, isActive = false }: BrandLogoMarkProps)
           src={TRANS7_LOGO_URL}
           alt="Logo TRANS7"
           referrerPolicy="no-referrer"
-          className="h-10 sm:h-11 w-auto max-w-[175px] rounded-md object-contain object-left border border-white/15"
+          className={`h-10 sm:h-11 w-auto max-w-[175px] rounded-md object-contain object-left border ${
+            isActive ? 'border-white/15' : 'border-slate-200'
+          }`}
         />
       );
 

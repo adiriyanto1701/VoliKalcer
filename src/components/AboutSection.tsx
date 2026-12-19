@@ -134,29 +134,17 @@ export function AboutSection() {
 
             {/* Founders Role Cards */}
             <div className="lg:col-span-4 flex flex-col justify-between gap-4">
-              {KALCER_BOARD_MEMBERS.map((member, index) => (
+              {KALCER_BOARD_MEMBERS.map((member) => (
                 <div
                   key={member.id}
-                  className={`rounded-xl border p-5 sm:p-6 flex-1 flex flex-col justify-center ${
-                    index === 0
-                      ? 'bg-[#00193d] text-white border-[#00193d]'
-                      : 'bg-white text-[#00193d] border-slate-200'
-                  }`}
+                  className="rounded-xl border border-slate-200 bg-white text-[#00193d] p-5 sm:p-6 flex-1 flex flex-col justify-center"
                 >
                   <div className="mb-1.5">
-                    <span
-                      className={`text-xs font-semibold ${
-                        index === 0 ? 'text-[#ffc11e]' : 'text-[#eab00e]'
-                      }`}
-                    >
+                    <span className="text-xs font-semibold text-[#eab00e]">
                       {member.role}
                     </span>
                   </div>
-                  <h4
-                    className={`font-display text-2xl sm:text-3xl font-bold leading-tight ${
-                      index === 0 ? 'text-white' : 'text-[#00193d]'
-                    }`}
-                  >
+                  <h4 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-[#00193d]">
                     {member.name}
                   </h4>
                 </div>

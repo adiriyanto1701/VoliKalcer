@@ -502,7 +502,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-22',
-    title: 'VoliKalcer x Pavens & Mavens',
+    title: 'VoliKalcer x Pavens',
     category: 'Pertandingan Persahabatan',
     displayLabel: 'Pertandingan Persahabatan',
     date: 'Pertandingan Persahabatan',
@@ -510,12 +510,12 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imageUrl: '/assets/aistudio/persahabatan_pavens.webp',
     imagePosition: 'object-[50%_81%]',
     caption:
-      'Momen kebersamaan Pertandingan Persahabatan tim putra antara VoliKalcer dan Pavens & Mavens.',
+      'Momen kebersamaan Pertandingan Persahabatan tim putra antara VoliKalcer dan Pavens.',
     aspect: 'standard',
   },
   {
     id: 'gal-23',
-    title: 'VoliKalcer x Pavens & Mavens',
+    title: 'VoliKalcer x Mavens',
     category: 'Pertandingan Persahabatan',
     displayLabel: 'Pertandingan Persahabatan',
     date: 'Pertandingan Persahabatan',
@@ -523,7 +523,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imageUrl: '/assets/aistudio/persahabatan_mavens.webp',
     imagePosition: 'object-[50%_90%]',
     caption:
-      'Momen kebersamaan Pertandingan Persahabatan tim putri antara VoliKalcer dan Pavens & Mavens.',
+      'Momen kebersamaan Pertandingan Persahabatan tim putri antara VoliKalcer dan Mavens.',
     aspect: 'standard',
   },
 ];
