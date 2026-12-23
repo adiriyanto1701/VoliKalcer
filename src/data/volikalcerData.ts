@@ -962,6 +962,15 @@ export const MEMBER_REVIEWS: MemberReview[] = [
       'Ikut Volikalcer tuh salah satu keputusan terbaik! 🫶🏐\nAwalnya cuma iseng pengen olahraga, eh malah dapet banyak temen baru, ketawa terus tiap latihan, dan pengalamannya nambah banget. Komunitasnya asik, nggak ada yang sok jago, semua saling support. Pokoknya buat yang mau main voli sambil have fun, wajib gabung Volikalcer!',
   },
   {
+    id: 'rev-adit',
+    name: 'Adit',
+    role: 'Bogor',
+    rating: 5,
+    photoUrl: '/assets/aistudio/reviewer_adit.webp',
+    quote:
+      'Rally terus berjalan, poin terus berubah, namun yang dibangun di Volikalcer bukan sekadar permainan, melainkan ikatan yang tak terlihat di papan skor.',
+  },
+  {
     id: 'rev-cidep',
     name: 'Cidep',
     role: 'Depok',
