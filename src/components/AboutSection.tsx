@@ -14,6 +14,7 @@ type YearFilter = (typeof YEAR_FILTERS)[number];
 export function AboutSection() {
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [selectedYear, setSelectedYear] = useState<YearFilter>('Semua');
+  const [selectedBoardId, setSelectedBoardId] = useState<string | null>(null);
 
   const photos = AMBASSADOR_PROFILE.photos;
   const activePhoto = photos[activePhotoIndex] ?? photos[0];
@@ -134,21 +135,39 @@ export function AboutSection() {
 
             {/* Founders Role Cards */}
             <div className="lg:col-span-4 flex flex-col justify-between gap-4">
-              {KALCER_BOARD_MEMBERS.map((member) => (
-                <div
-                  key={member.id}
-                  className="rounded-xl border border-slate-200 bg-white text-[#00193d] p-5 sm:p-6 flex-1 flex flex-col justify-center"
-                >
-                  <div className="mb-1.5">
-                    <span className="text-xs font-semibold text-[#eab00e]">
-                      {member.role}
-                    </span>
-                  </div>
-                  <h4 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-[#00193d]">
-                    {member.name}
-                  </h4>
-                </div>
-              ))}
+              {KALCER_BOARD_MEMBERS.map((member) => {
+                const isSelected = selectedBoardId === member.id;
+                return (
+                  <button
+                    key={member.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedBoardId(member.id)}
+                    className={`rounded-xl border p-5 sm:p-6 flex-1 flex flex-col justify-center text-left transition-colors duration-150 cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#00193d] border-[#00193d] text-white'
+                        : 'bg-white border-slate-200 text-[#00193d] hover:border-[#00193d]/40'
+                    }`}
+                  >
+                    <div className="mb-1.5">
+                      <span
+                        className={`text-xs font-semibold ${
+                          isSelected ? 'text-[#ffc11e]' : 'text-[#eab00e]'
+                        }`}
+                      >
+                        {member.role}
+                      </span>
+                    </div>
+                    <h4
+                      className={`font-display text-2xl sm:text-3xl font-bold leading-tight ${
+                        isSelected ? 'text-white' : 'text-[#00193d]'
+                      }`}
+                    >
+                      {member.name}
+                    </h4>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

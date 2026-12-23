@@ -4,6 +4,7 @@ import { MEMBER_REVIEWS } from '../data/volikalcerData';
 
 export function ReviewSection() {
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
+  const [selectedReviewId, setSelectedReviewId] = useState<string>(MEMBER_REVIEWS[0].id);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -96,8 +97,8 @@ export function ReviewSection() {
           role="region"
           aria-label="Daftar ulasan anggota VoliKalcer yang dapat digeser ke samping"
         >
-          {MEMBER_REVIEWS.map((review, index) => {
-            const isSpotlightNavy = index === 0;
+          {MEMBER_REVIEWS.map((review) => {
+            const isSpotlightNavy = review.id === selectedReviewId;
             const hasPhotoFailed = failedPhotos[review.id];
             const initials = review.name
               .split(' ')
@@ -108,7 +109,17 @@ export function ReviewSection() {
             return (
               <article
                 key={review.id}
-                className={`w-[85vw] max-w-[360px] sm:w-[380px] sm:max-w-none md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 snap-start rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 ${
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSpotlightNavy}
+                onClick={() => setSelectedReviewId(review.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedReviewId(review.id);
+                  }
+                }}
+                className={`w-[85vw] max-w-[360px] sm:w-[380px] sm:max-w-none md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 snap-start rounded-xl border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-150 cursor-pointer text-left ${
                   isSpotlightNavy
                     ? 'bg-[#00193d] border-[#00193d] text-white'
                     : 'bg-[#F8F9FB] border-slate-200 text-[#00193d] hover:border-[#00193d]/35'

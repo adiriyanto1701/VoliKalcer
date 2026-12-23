@@ -240,26 +240,30 @@ export function HeroSection() {
                     { label: 'Pertandingan Persahabatan', accent: true },
                     { label: 'Pekerjaan Freelance', accent: false },
                   ].map((item) => (
-                    <a
+                    <div
                       key={`${dupIndex}-${item.label}`}
-                      href="#aktivitas"
-                      tabIndex={dupIndex === 1 ? -1 : undefined}
-                      className="group inline-flex items-center gap-4 px-5 sm:px-7 whitespace-nowrap shrink-0 transition-opacity duration-150"
+                      className="inline-flex items-center shrink-0"
                     >
-                      <span
-                        className={`font-display text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-150 ${
-                          item.accent
-                            ? 'text-[#ffc11e] group-hover:text-white'
-                            : 'text-white group-hover:text-[#ffc11e]'
-                        }`}
+                      <a
+                        href="#aktivitas"
+                        tabIndex={dupIndex === 1 ? -1 : undefined}
+                        className="group inline-flex items-center px-5 sm:px-7 whitespace-nowrap shrink-0 transition-opacity duration-150"
                       >
-                        {item.label}
-                      </span>
+                        <span
+                          className={`font-display text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-150 ${
+                            item.accent
+                              ? 'text-[#ffc11e] group-hover:text-white'
+                              : 'text-white group-hover:text-[#ffc11e]'
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                      </a>
                       <span
-                        className="ml-2 inline-block w-[2px] h-5 bg-[#ffc11e]/40 -skew-x-12"
+                        className="inline-block w-2 h-2 rounded-full bg-[#ffc11e] shrink-0"
                         aria-hidden="true"
                       />
-                    </a>
+                    </div>
                   ))}
                 </div>
               ))}

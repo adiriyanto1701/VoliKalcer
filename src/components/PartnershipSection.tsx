@@ -29,6 +29,7 @@ export function PartnershipSection() {
   const [waRedirectUrl, setWaRedirectUrl] = useState<string | null>(null);
   const [showDeckModal, setShowDeckModal] = useState(false);
   const [selectedBrandId, setSelectedBrandId] = useState<string>(BRAND_PARTNERS[0].id);
+  const [selectedMediaId, setSelectedMediaId] = useState<string | null>(null);
 
   const selectedBrand =
     BRAND_PARTNERS.find((b) => b.id === selectedBrandId) ?? BRAND_PARTNERS[0];
@@ -186,26 +187,44 @@ export function PartnershipSection() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MEDIA_PARTNERS.map((media) => (
-                <div
-                  key={media.id}
-                  className="bg-white text-[#00193d] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border border-slate-200"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-4">
-                      <BrandLogoMark brandId={media.id} />
+              {MEDIA_PARTNERS.map((media) => {
+                const isSelected = selectedMediaId === media.id;
+                return (
+                  <button
+                    key={media.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedMediaId(media.id)}
+                    className={`rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border text-left transition-colors duration-150 cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#00193d] border-[#00193d] text-white'
+                        : 'bg-white border-slate-200 text-[#00193d] hover:border-[#00193d]/40'
+                    }`}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-4">
+                        <BrandLogoMark brandId={media.id} isActive={isSelected} />
+                      </div>
+                      <div className="space-y-1">
+                        <p
+                          className={`text-xs font-semibold ${
+                            isSelected ? 'text-[#ffc11e]' : 'text-[#c99200]'
+                          }`}
+                        >
+                          {media.role} · {media.program} · {media.year}
+                        </p>
+                        <p
+                          className={`text-sm leading-relaxed ${
+                            isSelected ? 'text-slate-200' : 'text-slate-600'
+                          }`}
+                        >
+                          {media.highlight}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-xs font-semibold text-[#c99200]">
-                        {media.role} · {media.program} · {media.year}
-                      </p>
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {media.highlight}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

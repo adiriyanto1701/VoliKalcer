@@ -35,6 +35,25 @@
   }
 }
 
+html,
+body {
+  cursor: url('/assets/aistudio/cursor_volleyball.webp') 14 14, auto;
+}
+
+button:not(:disabled),
+a,
+[role='button'],
+[role='tab'],
+select,
+.cursor-pointer {
+  cursor: url('/assets/aistudio/cursor_volleyball_hover.webp') 16 16, pointer;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
